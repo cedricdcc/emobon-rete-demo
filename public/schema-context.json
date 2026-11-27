@@ -1,0 +1,4251 @@
+{
+  "title": "EMO-BON Dataset Catalogue",
+  "generatedAt": "2026-11-27T14:04:26.025204+00:00",
+  "tripleCount": 81497114,
+  "hasNamedGraphs": false,
+  "prefixes": {
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dwc": "http://rs.tdwg.org/dwc/terms/",
+    "edam": "http://edamontology.org/",
+    "efo": "http://www.ebi.ac.uk/efo/",
+    "emobon": "https://data.emobon.embrc.eu/ns/core#",
+    "emobon_product": "https://data.emobon.embrc.eu/ns/product#",
+    "emobon_sampling": "https://data.emobon.embrc.eu/ns/sampling#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "mr": "http://marineregions.org/ns/ontology#",
+    "mr_placetypes": "http://marineregions.org/ns/placetypes#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "void": "http://rdfs.org/ns/void#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "classes": [
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "curie": "emobon_product:FunctionalAnnotation",
+      "count": 10977373,
+      "predicates": [
+        {
+          "iri": "http://purl.org/dc/terms/title",
+          "curie": "dcterms:title",
+          "count": 24150805
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/product#ofSample",
+          "curie": "emobon_product:ofSample",
+          "count": 10977373
+        },
+        {
+          "iri": "http://purl.org/dc/terms/type",
+          "curie": "dcterms:type",
+          "count": 10977373
+        },
+        {
+          "iri": "http://purl.org/dc/terms/isPartOf",
+          "curie": "dcterms:isPartOf",
+          "count": 10977373
+        },
+        {
+          "iri": "http://purl.org/dc/terms/identifier",
+          "curie": "dcterms:identifier",
+          "count": 10977373
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation#GO:0000001",
+          "p": "dcterms:identifier",
+          "o": "https://www.ebi.ac.uk/QuickGO/term/GO:0000001"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation#GO:0000001",
+          "p": "dcterms:isPartOf",
+          "o": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation"
+        }
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "curie": "emobon_product:TaxonomicAnnotation",
+      "count": 259303,
+      "predicates": [
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/product#rRNA",
+          "curie": "emobon_product:rRNA",
+          "count": 259303
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/product#otuID",
+          "curie": "emobon_product:otuID",
+          "count": 259303
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/product#ofSample",
+          "curie": "emobon_product:ofSample",
+          "count": 259303
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/product#geneticMarker",
+          "curie": "emobon_product:geneticMarker",
+          "count": 259303
+        },
+        {
+          "iri": "http://purl.org/dc/terms/isPartOf",
+          "curie": "dcterms:isPartOf",
+          "count": 259303
+        },
+        {
+          "iri": "http://purl.org/dc/terms/identifier",
+          "curie": "dcterms:identifier",
+          "count": 259303
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/taxonomy-summary-LSU/LSU-taxonomy-summary#1004267",
+          "p": "dcterms:identifier",
+          "o": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1004267"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/taxonomy-summary-LSU/LSU-taxonomy-summary#1004267",
+          "p": "dcterms:isPartOf",
+          "o": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/taxonomy-summary-LSU/LSU-taxonomy-summary"
+        }
+      ]
+    },
+    {
+      "iri": "http://qudt.org/schema/qudt/QuantityValue",
+      "curie": "qudt:QuantityValue",
+      "count": 32175,
+      "predicates": [
+        {
+          "iri": "http://qudt.org/schema/qudt/numericValue",
+          "curie": "qudt:numericValue",
+          "count": 31544
+        },
+        {
+          "iri": "http://qudt.org/schema/qudt/unit",
+          "curie": "qudt:unit",
+          "count": 29950
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "_:f10_a002db38",
+          "p": "qudt:numericValue",
+          "o": "phytoplankton: 1.32E+06; diatoms: 9.99E+05; dinoflagellates: 5.01E+04; coccolitrophores: 1.32E+03; other flagellates:..."
+        },
+        {
+          "s": "_:f10_a002db38",
+          "p": "qudt:unit",
+          "o": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/water/measured/will_need_to_define_ourselves"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/Result",
+      "curie": "sosa:Result",
+      "count": 21394,
+      "predicates": [
+        {
+          "iri": "http://qudt.org/schema/qudt/numericValue",
+          "curie": "qudt:numericValue",
+          "count": 20763
+        },
+        {
+          "iri": "http://qudt.org/schema/qudt/unit",
+          "curie": "qudt:unit",
+          "count": 19169
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "_:f10_a002db38",
+          "p": "qudt:numericValue",
+          "o": "phytoplankton: 1.32E+06; diatoms: 9.99E+05; dinoflagellates: 5.01E+04; coccolitrophores: 1.32E+03; other flagellates:..."
+        },
+        {
+          "s": "_:f10_a002db38",
+          "p": "qudt:unit",
+          "o": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/water/measured/will_need_to_define_ourselves"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/Observation",
+      "curie": "sosa:Observation",
+      "count": 18752,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasResult",
+          "curie": "sosa:hasResult",
+          "count": 21394
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/observedProperty",
+          "curie": "sosa:observedProperty",
+          "count": 20925
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+          "curie": "sosa:hasFeatureOfInterest",
+          "count": 18752
+        },
+        {
+          "iri": "https://schema.org/measurementTechnique",
+          "curie": "schema:measurementTechnique",
+          "count": 18181
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#row",
+          "curie": "csvw:row",
+          "count": 1166
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#column",
+          "curie": "csvw:column",
+          "count": 1166
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasFeatureOfInterest",
+          "o": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasResult",
+          "o": "_:f1_f748fb935"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/Observation",
+      "curie": "schema:Observation",
+      "count": 18752,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasResult",
+          "curie": "sosa:hasResult",
+          "count": 21394
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/observedProperty",
+          "curie": "sosa:observedProperty",
+          "count": 20925
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+          "curie": "sosa:hasFeatureOfInterest",
+          "count": 18752
+        },
+        {
+          "iri": "https://schema.org/measurementTechnique",
+          "curie": "schema:measurementTechnique",
+          "count": 18181
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#row",
+          "curie": "csvw:row",
+          "count": 1166
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#column",
+          "curie": "csvw:column",
+          "count": 1166
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasFeatureOfInterest",
+          "o": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasResult",
+          "o": "_:f1_f748fb935"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "curie": "sosa:ObservableProperty",
+      "count": 14400,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+          "curie": "rdfs:label",
+          "count": 14400
+        },
+        {
+          "iri": "http://purl.org/dc/terms/identifier",
+          "curie": "dcterms:identifier",
+          "count": 14400
+        },
+        {
+          "iri": "http://purl.org/dc/terms/type",
+          "curie": "dcterms:type",
+          "count": 1602
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "_:f10_a002682e",
+          "p": "dcterms:identifier",
+          "o": "https://genomicsstandardsconsortium.github.io/mixs/0000103/"
+        },
+        {
+          "s": "_:f10_a002682e",
+          "p": "dcterms:type",
+          "o": "coccolitrophores"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/csvw#Cell",
+      "curie": "csvw:Cell",
+      "count": 12482,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/sosa/observedProperty",
+          "curie": "sosa:observedProperty",
+          "count": 14400
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasResult",
+          "curie": "sosa:hasResult",
+          "count": 14400
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+          "curie": "sosa:hasFeatureOfInterest",
+          "count": 12482
+        },
+        {
+          "iri": "https://schema.org/measurementTechnique",
+          "curie": "schema:measurementTechnique",
+          "count": 11912
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#row",
+          "curie": "csvw:row",
+          "count": 1166
+        },
+        {
+          "iri": "http://www.w3.org/ns/csvw#column",
+          "curie": "csvw:column",
+          "count": 1166
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasFeatureOfInterest",
+          "o": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observation/EMOBON_AAOT_Wa_1#ammonium",
+          "p": "sosa:hasResult",
+          "o": "_:f1_f748fb935"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/MediaObject",
+      "curie": "schema:MediaObject",
+      "count": 11769,
+      "predicates": [
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 11769
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 11687
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 11417
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 11055
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 5485
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 3487
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.cmsearch.all.tblout.deoverlapped.bz2",
+          "p": "schema:contentSize",
+          "o": "1032105"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.cmsearch.all.tblout.deoverlapped.bz2",
+          "p": "schema:description",
+          "o": "Overlapped coding sequences (intermediate file)"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/Person",
+      "curie": "schema:Person",
+      "count": 11342,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 10568
+        },
+        {
+          "iri": "https://schema.org/identifier",
+          "curie": "schema:identifier",
+          "count": 8079
+        },
+        {
+          "iri": "https://schema.org/email",
+          "curie": "schema:email",
+          "count": 21
+        },
+        {
+          "iri": "https://schema.org/affiliation",
+          "curie": "schema:affiliation",
+          "count": 1
+        },
+        {
+          "iri": "http://xmlns.com/foaf/0.1/name",
+          "curie": "foaf:name",
+          "count": 1
+        },
+        {
+          "iri": "http://xmlns.com/foaf/0.1/mbox",
+          "curie": "foaf:mbox",
+          "count": 1
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://orcid.org/0000-0001-9191-9140",
+          "p": "schema:identifier",
+          "o": "https://orcid.org/0000-0001-9191-9140"
+        },
+        {
+          "s": "https://orcid.org/0000-0001-9191-9140",
+          "p": "schema:name",
+          "o": "Rune Lagaisse"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#Person",
+      "curie": "prov:Person",
+      "count": 11315,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 10541
+        },
+        {
+          "iri": "https://schema.org/identifier",
+          "curie": "schema:identifier",
+          "count": 8059
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "_:f10_a00397f4",
+          "p": "schema:name",
+          "o": "Anna Chiara Trano"
+        },
+        {
+          "s": "_:f10_a004e14c",
+          "p": "schema:identifier",
+          "o": "https://orcid.org/0000-0002-9876-4601"
+        }
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/Taxon",
+      "curie": "dcterms:Taxon",
+      "count": 11305,
+      "predicates": [
+        {
+          "iri": "http://purl.org/dc/terms/title",
+          "curie": "dcterms:title",
+          "count": 11305
+        },
+        {
+          "iri": "http://purl.org/dc/terms/taxonRank",
+          "curie": "dcterms:taxonRank",
+          "count": 11305
+        },
+        {
+          "iri": "http://purl.org/dc/terms/scientificName",
+          "curie": "dcterms:scientificName",
+          "count": 11305
+        },
+        {
+          "iri": "http://rs.tdwg.org/dwc/terms/higherClassification",
+          "curie": "dwc:higherClassification",
+          "count": 11302
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=10",
+          "p": "dcterms:scientificName",
+          "o": "Cellvibrio"
+        },
+        {
+          "s": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=10",
+          "p": "dcterms:taxonRank",
+          "o": "genus"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/Taxon",
+      "curie": "schema:Taxon",
+      "count": 11305,
+      "predicates": [
+        {
+          "iri": "http://purl.org/dc/terms/title",
+          "curie": "dcterms:title",
+          "count": 11305
+        },
+        {
+          "iri": "http://purl.org/dc/terms/taxonRank",
+          "curie": "dcterms:taxonRank",
+          "count": 11305
+        },
+        {
+          "iri": "http://purl.org/dc/terms/scientificName",
+          "curie": "dcterms:scientificName",
+          "count": 11305
+        },
+        {
+          "iri": "http://rs.tdwg.org/dwc/terms/higherClassification",
+          "curie": "dwc:higherClassification",
+          "count": 11302
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=10",
+          "p": "dcterms:scientificName",
+          "o": "Cellvibrio"
+        },
+        {
+          "s": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=10",
+          "p": "dcterms:taxonRank",
+          "o": "genus"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#Activity",
+      "curie": "prov:Activity",
+      "count": 7215,
+      "predicates": [
+        {
+          "iri": "http://purl.org/dc/terms/type",
+          "curie": "dcterms:type",
+          "count": 7215
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#startedAtTime",
+          "curie": "prov:startedAtTime",
+          "count": 7162
+        },
+        {
+          "iri": "http://purl.org/dc/terms/description",
+          "curie": "dcterms:description",
+          "count": 6958
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#wasInformedBy",
+          "curie": "prov:wasInformedBy",
+          "count": 6954
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+          "curie": "prov:wasAssociatedWith",
+          "count": 3558
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/sampling#storageTemp",
+          "curie": "emobon_sampling:storageTemp",
+          "count": 2774
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210622",
+          "p": "dcterms:type",
+          "o": "sampling"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210622",
+          "p": "prov:startedAtTime",
+          "o": "2021-06-22"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#Entity",
+      "curie": "prov:Entity",
+      "count": 3668,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+          "curie": "prov:wasAssociatedWith",
+          "count": 7757
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/isSampleOf",
+          "curie": "sosa:isSampleOf",
+          "count": 6191
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+          "curie": "emobon_sampling:environmentMaterial",
+          "count": 5360
+        },
+        {
+          "iri": "https://schema.org/additionalType",
+          "curie": "schema:additionalType",
+          "count": 4356
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "curie": "prov:wasGeneratedBy",
+          "count": 2869
+        },
+        {
+          "iri": "http://purl.org/dc/terms/description",
+          "curie": "dcterms:description",
+          "count": 2780
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+          "p": "dcterms:description",
+          "o": "EMOBON metagenome water sample from station AAOT collected on 2021-06-22 size fraction 3-200um"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+          "p": "rdfs:seeAlso",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/Sample",
+      "curie": "sosa:Sample",
+      "count": 3463,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+          "curie": "prov:wasAssociatedWith",
+          "count": 7757
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/isSampleOf",
+          "curie": "sosa:isSampleOf",
+          "count": 6191
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+          "curie": "emobon_sampling:environmentMaterial",
+          "count": 5360
+        },
+        {
+          "iri": "https://schema.org/additionalType",
+          "curie": "schema:additionalType",
+          "count": 4356
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "curie": "prov:wasGeneratedBy",
+          "count": 2869
+        },
+        {
+          "iri": "http://purl.org/dc/terms/description",
+          "curie": "dcterms:description",
+          "count": 2780
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+          "p": "dcterms:description",
+          "o": "EMOBON metagenome water sample from station AAOT collected on 2021-06-22 size fraction 3-200um"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+          "p": "rdfs:seeAlso",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    },
+    {
+      "iri": "http://edamontology.org/data_3495",
+      "curie": "edam:data_3495",
+      "count": 3132,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 3132
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 3132
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 3132
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 3132
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 3132
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/sequence-categorisation/5_8S.fa.gz",
+          "p": "dcterms:format",
+          "o": "edam:format_1929"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/sequence-categorisation/5_8S.fa.gz",
+          "p": "schema:contentSize",
+          "o": "19493"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.ebi.ac.uk/efo/EFO_0007883",
+      "curie": "efo:EFO_0007883",
+      "count": 1810,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1810
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 1810
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 1810
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 1810
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 724
+        },
+        {
+          "iri": "http://purl.org/dc/terms/conformsTo",
+          "curie": "dcterms:conformsTo",
+          "count": 362
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/taxonomy-summary/LSU/DBB.merged_LSU.fasta.mseq.tsv",
+          "p": "schema:contentSize",
+          "o": "65449"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/taxonomy-summary/LSU/DBB.merged_LSU.fasta.mseq.tsv",
+          "p": "schema:downloadUrl",
+          "o": "https://s3.mesocentre.uca.fr/mgf-data-products/files/md5/6c/6266564866c3c14454bc7776ecdc39"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/Dataset",
+      "curie": "schema:Dataset",
+      "count": 1705,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 13277
+        },
+        {
+          "iri": "https://schema.org/keywords",
+          "curie": "schema:keywords",
+          "count": 1719
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1631
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#theme",
+          "curie": "dcat:theme",
+          "count": 1629
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 1103
+        },
+        {
+          "iri": "http://purl.org/dc/terms/conformsTo",
+          "curie": "dcterms:conformsTo",
+          "count": 377
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://github.com/emo-bon/MetaGOflow/releases/tag/v1.0.0"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    },
+    {
+      "iri": "http://edamontology.org/data_2977",
+      "curie": "edam:data_2977",
+      "count": 1267,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1267
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 1267
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 1267
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 1267
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 905
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 905
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.fasta.bz2",
+          "p": "dcterms:format",
+          "o": "edam:format_1929"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.fasta.bz2",
+          "p": "schema:contentSize",
+          "o": "1959304098"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.ebi.ac.uk/efo/EFO_0007884",
+      "curie": "efo:EFO_0007884",
+      "count": 1086,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1086
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 1086
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 1086
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 1086
+        },
+        {
+          "iri": "http://purl.org/dc/terms/conformsTo",
+          "curie": "dcterms:conformsTo",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation/DBB.merged.summary.go",
+          "p": "schema:contentSize",
+          "o": "155311"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation/DBB.merged.summary.go",
+          "p": "schema:downloadUrl",
+          "o": "https://s3.mesocentre.uca.fr/mgf-data-products/files/md5/6f/592b869ec2a32540d078af015fccf3"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/Procedure",
+      "curie": "sosa:Procedure",
+      "count": 788,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+          "curie": "rdfs:label",
+          "count": 778
+        },
+        {
+          "iri": "http://www.w3.org/2000/01/rdf-schema#comment",
+          "curie": "rdfs:comment",
+          "count": 405
+        },
+        {
+          "iri": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+          "curie": "rdfs:seeAlso",
+          "count": 198
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "_:f10_a0b2d50d",
+          "p": "rdfs:label",
+          "o": "Wa SOP1"
+        },
+        {
+          "s": "_:f10_a0f129e7",
+          "p": "rdfs:label",
+          "o": "Wa SOP1"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.ebi.ac.uk/efo/EFO_0007882",
+      "curie": "efo:EFO_0007882",
+      "count": 543,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 4303
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 543
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation/",
+          "p": "schema:description",
+          "o": "Functional annotation of merged reads"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation/",
+          "p": "schema:hasPart",
+          "o": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/functional-annotation/DBB.merged.hmm.tsv.gz"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/Sampling",
+      "curie": "sosa:Sampling",
+      "count": 257,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+          "curie": "prov:wasAssociatedWith",
+          "count": 795
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/usedProcedure",
+          "curie": "sosa:usedProcedure",
+          "count": 788
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasResult",
+          "curie": "sosa:hasResult",
+          "count": 595
+        },
+        {
+          "iri": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+          "curie": "emobon_sampling:environmentMaterial",
+          "count": 475
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+          "curie": "sosa:hasFeatureOfInterest",
+          "count": 360
+        },
+        {
+          "iri": "http://www.w3.org/ns/sosa/madeBySampler",
+          "curie": "sosa:madeBySampler",
+          "count": 272
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210622",
+          "p": "dcterms:type",
+          "o": "sampling"
+        },
+        {
+          "s": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210622",
+          "p": "prov:startedAtTime",
+          "o": "2021-06-22"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/CreativeWork",
+      "curie": "schema:CreativeWork",
+      "count": 217,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 412
+        },
+        {
+          "iri": "http://purl.org/dc/terms/conformsTo",
+          "curie": "dcterms:conformsTo",
+          "count": 393
+        },
+        {
+          "iri": "https://schema.org/about",
+          "curie": "schema:about",
+          "count": 197
+        },
+        {
+          "iri": "https://schema.org/keywords",
+          "curie": "schema:keywords",
+          "count": 90
+        },
+        {
+          "iri": "http://purl.org/dc/terms/description",
+          "curie": "dcterms:description",
+          "count": 37
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#distribution",
+          "curie": "dcat:distribution",
+          "count": 19
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://creativecommons.org/licenses/by/4.0/",
+          "p": "schema:description",
+          "o": "Creative Commons Attribution 4.0 International License"
+        },
+        {
+          "s": "https://creativecommons.org/licenses/by/4.0/",
+          "p": "schema:name",
+          "o": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/shacl#ValidationResult",
+      "curie": "sh:ValidationResult",
+      "count": 204,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/shacl#resultPath",
+          "curie": "sh:resultPath",
+          "count": 204
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#resultMessage",
+          "curie": "sh:resultMessage",
+          "count": 204
+        },
+        {
+          "iri": "http://www.w3.org/ns/shacl#focusNode",
+          "curie": "sh:focusNode",
+          "count": 204
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#generatedAtTime",
+          "curie": "prov:generatedAtTime",
+          "count": 204
+        },
+        {
+          "iri": "http://example.org/travharv/ns/lastRetrievableResource",
+          "curie": "http://example.org/travharv/ns/lastRetrievableResource",
+          "count": 199
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "urn:travharv:assertionresult-008d373e-9719-439a-ba36-c4c0268bf0aa",
+          "p": "http://example.org/travharv/ns/lastRetrievableResource",
+          "o": "urn:travharv:downloadresource-ed5e9967-fbd8-4d32-90c2-116562ef21cc"
+        },
+        {
+          "s": "urn:travharv:assertionresult-008d373e-9719-439a-ba36-c4c0268bf0aa",
+          "p": "prov:generatedAtTime",
+          "o": "2026-11-27T13:28:02.777602+00:00"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/dcat#Distribution",
+      "curie": "dcat:Distribution",
+      "count": 201,
+      "predicates": [
+        {
+          "iri": "http://www.w3.org/ns/dcat#accessURL",
+          "curie": "dcat:accessURL",
+          "count": 200
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#downloadURL",
+          "curie": "dcat:downloadURL",
+          "count": 2
+        },
+        {
+          "iri": "http://purl.org/dc/terms/title",
+          "curie": "dcterms:title",
+          "count": 2
+        },
+        {
+          "iri": "https://schema.org/subjectOf",
+          "curie": "schema:subjectOf",
+          "count": 1
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1
+        },
+        {
+          "iri": "https://schema.org/datePublished",
+          "curie": "schema:datePublished",
+          "count": 1
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/observatory-bpns-crate/distribution/bluecloud-ENA",
+          "p": "dcterms:conformsTo",
+          "o": "https://w3id.org/ro/crate/1.2"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/observatory-bpns-crate/distribution/bluecloud-ENA",
+          "p": "dcterms:issued",
+          "o": "2026-10-19"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/DataDownload",
+      "curie": "schema:DataDownload",
+      "count": 200,
+      "predicates": [
+        {
+          "iri": "https://schema.org/contentUrl",
+          "curie": "schema:contentUrl",
+          "count": 200
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 199
+        },
+        {
+          "iri": "http://rdfs.org/ns/void#triples",
+          "curie": "void:triples",
+          "count": 199
+        },
+        {
+          "iri": "https://schema.org/subjectOf",
+          "curie": "schema:subjectOf",
+          "count": 1
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1
+        },
+        {
+          "iri": "https://schema.org/datePublished",
+          "curie": "schema:datePublished",
+          "count": 1
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/observatory-bpns-crate/distribution/bluecloud-ENA",
+          "p": "dcterms:conformsTo",
+          "o": "https://w3id.org/ro/crate/1.2"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/observatory-bpns-crate/distribution/bluecloud-ENA",
+          "p": "dcterms:issued",
+          "o": "2026-10-19"
+        }
+      ]
+    },
+    {
+      "iri": "http://rdfs.org/ns/void#Dataset",
+      "curie": "void:Dataset",
+      "count": 199,
+      "predicates": [
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 199
+        },
+        {
+          "iri": "https://schema.org/contentUrl",
+          "curie": "schema:contentUrl",
+          "count": 199
+        },
+        {
+          "iri": "http://rdfs.org/ns/void#triples",
+          "curie": "void:triples",
+          "count": 199
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "urn:travharv:downloadresource-000f3e52-45e1-4071-8ab4-c654eb42c40b",
+          "p": "void:triples",
+          "o": "592"
+        },
+        {
+          "s": "urn:travharv:downloadresource-000f3e52-45e1-4071-8ab4-c654eb42c40b",
+          "p": "schema:contentUrl",
+          "o": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_ESC68N_Wa_1-ro-crate/"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/dcat#Dataset",
+      "curie": "dcat:Dataset",
+      "count": 199,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 4394
+        },
+        {
+          "iri": "https://schema.org/keywords",
+          "curie": "schema:keywords",
+          "count": 1719
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#theme",
+          "curie": "dcat:theme",
+          "count": 1629
+        },
+        {
+          "iri": "http://pcdm.org/models#hasMember",
+          "curie": "http://pcdm.org/models#hasMember",
+          "count": 362
+        },
+        {
+          "iri": "http://purl.org/dc/terms/description",
+          "curie": "dcterms:description",
+          "count": 218
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#distribution",
+          "curie": "dcat:distribution",
+          "count": 200
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://github.com/emo-bon/MetaGOflow/releases/tag/v1.0.0"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    },
+    {
+      "iri": "https://schema.org/ContactPoint",
+      "curie": "schema:ContactPoint",
+      "count": 182,
+      "predicates": [
+        {
+          "iri": "https://schema.org/email",
+          "curie": "schema:email",
+          "count": 182
+        },
+        {
+          "iri": "https://schema.org/url",
+          "curie": "schema:url",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/contactType",
+          "curie": "schema:contactType",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/contactPoint",
+          "curie": "schema:contactPoint",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 1
+        },
+        {
+          "iri": "http://schema.org/email",
+          "curie": "http://schema.org/email",
+          "count": 1
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://ror.org/0038zss60",
+          "p": "http://schema.org/email",
+          "o": "emobon@embrc.eu"
+        },
+        {
+          "s": "https://ror.org/0038zss60",
+          "p": "schema:contactPoint",
+          "o": "_:f0_a2355c48e"
+        }
+      ]
+    },
+    {
+      "iri": "http://edamontology.org/data_0925",
+      "curie": "edam:data_0925",
+      "count": 181,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 181
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/final.contigs.fa.bz2",
+          "p": "dcterms:format",
+          "o": "edam:format_1929"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/final.contigs.fa.bz2",
+          "p": "schema:contentSize",
+          "o": "115230965"
+        }
+      ]
+    },
+    {
+      "iri": "http://edamontology.org/data_2976",
+      "curie": "edam:data_2976",
+      "count": 181,
+      "predicates": [
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/encodingFormat",
+          "curie": "schema:encodingFormat",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/downloadUrl",
+          "curie": "schema:downloadUrl",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/description",
+          "curie": "schema:description",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/contentSize",
+          "curie": "schema:contentSize",
+          "count": 181
+        },
+        {
+          "iri": "http://purl.org/dc/terms/format",
+          "curie": "dcterms:format",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged_CDS.faa.bz2",
+          "p": "dcterms:format",
+          "o": "edam:format_1929"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged_CDS.faa.bz2",
+          "p": "schema:contentSize",
+          "o": "1147777353"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.ebi.ac.uk/efo/EFO_0004602",
+      "curie": "efo:EFO_0004602",
+      "count": 181,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 3982
+        },
+        {
+          "iri": "https://schema.org/keywords",
+          "curie": "schema:keywords",
+          "count": 1629
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#theme",
+          "curie": "dcat:theme",
+          "count": 1629
+        },
+        {
+          "iri": "http://pcdm.org/models#hasMember",
+          "curie": "http://pcdm.org/models#hasMember",
+          "count": 362
+        },
+        {
+          "iri": "https://schema.org/publisher",
+          "curie": "schema:publisher",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://github.com/emo-bon/MetaGOflow/releases/tag/v1.0.0"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    },
+    {
+      "iri": "http://www.ebi.ac.uk/efo/EFO_0004982",
+      "curie": "efo:EFO_0004982",
+      "count": 181,
+      "predicates": [
+        {
+          "iri": "https://schema.org/hasPart",
+          "curie": "schema:hasPart",
+          "count": 3982
+        },
+        {
+          "iri": "https://schema.org/keywords",
+          "curie": "schema:keywords",
+          "count": 1629
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#theme",
+          "curie": "dcat:theme",
+          "count": 1629
+        },
+        {
+          "iri": "http://pcdm.org/models#hasMember",
+          "curie": "http://pcdm.org/models#hasMember",
+          "count": 362
+        },
+        {
+          "iri": "https://schema.org/publisher",
+          "curie": "schema:publisher",
+          "count": 181
+        },
+        {
+          "iri": "https://schema.org/name",
+          "curie": "schema:name",
+          "count": 181
+        }
+      ],
+      "sampleTriples": [
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://github.com/emo-bon/MetaGOflow/releases/tag/v1.0.0"
+        },
+        {
+          "s": "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/",
+          "p": "http://pcdm.org/models#hasMember",
+          "o": "https://www.ebi.ac.uk/ena/browser/view/ERS20568990"
+        }
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "iri": "http://purl.org/dc/terms/title",
+      "curie": "dcterms:title",
+      "count": 24162314,
+      "sampleValues": [
+        "'ABC-type anion transport system",
+        "'ABC-type branched-chain amino acid transport",
+        "'ABC-type dipeptide oligopeptide nickel transport",
+        "'ABC-type nitrate sulfonate bicarbonate transport",
+        "'ABC-type proline glycine betaine transport"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "curie": "rdf:type",
+      "count": 11439484,
+      "sampleValues": [
+        "mr:MRGeoObject",
+        "edam:data_0925",
+        "edam:data_2976",
+        "edam:data_2977",
+        "edam:data_3495"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/identifier",
+      "curie": "dcterms:identifier",
+      "count": 11251112,
+      "sampleValues": [
+        "http://vocab.nerc.ac.uk/collection/C67/current/PIGX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/CNDCZZ01/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/DOXMZZXX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/NTRAZZXX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/NTRIZZXX/"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/isPartOf",
+      "curie": "dcterms:isPartOf",
+      "count": 11236699,
+      "sampleValues": [
+        "_:f10_c9c7353c",
+        "_:f10_f13a527b",
+        "_:f11_de149edf",
+        "_:f12_ce422ea0",
+        "_:f13_aa86b974"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#ofSample",
+      "curie": "emobon_product:ofSample",
+      "count": 11236676,
+      "sampleValues": [
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_2",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_22",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_26",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_27"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/type",
+      "curie": "dcterms:type",
+      "count": 10986190,
+      "sampleValues": [
+        "emobon_product:EGGNOG",
+        "emobon_product:GO",
+        "emobon_product:InterPro",
+        "emobon_product:KEGG",
+        "emobon_product:PFAM"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#rRNA",
+      "curie": "emobon_product:rRNA",
+      "count": 259303,
+      "sampleValues": [
+        "1.0",
+        "10.0",
+        "100.0",
+        "1000.0",
+        "1001.0"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#otuID",
+      "curie": "emobon_product:otuID",
+      "count": 259303,
+      "sampleValues": [
+        "10000",
+        "100053",
+        "10007",
+        "100102",
+        "10011"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/product#geneticMarker",
+      "curie": "emobon_product:geneticMarker",
+      "count": 259303,
+      "sampleValues": [
+        "http://purl.obolibrary.org/obo/GO_0015934",
+        "http://purl.obolibrary.org/obo/GO_0015935"
+      ]
+    },
+    {
+      "iri": "http://qudt.org/schema/qudt/numericValue",
+      "curie": "qudt:numericValue",
+      "count": 31544,
+      "sampleValues": [
+        "",
+        "-100.5",
+        "-101.7",
+        "-108.5",
+        "-133"
+      ]
+    },
+    {
+      "iri": "http://qudt.org/schema/qudt/unit",
+      "curie": "qudt:unit",
+      "count": 29950,
+      "sampleValues": [
+        "http://vocab.nerc.ac.uk/collection/P06/current/KGUM/",
+        "http://vocab.nerc.ac.uk/collection/P06/current/MSCM/",
+        "http://vocab.nerc.ac.uk/collection/P06/current/UGKG/",
+        "http://vocab.nerc.ac.uk/collection/P06/current/UGMC/",
+        "http://vocab.nerc.ac.uk/collection/P06/current/UGPL/"
+      ]
+    },
+    {
+      "iri": "https://schema.org/name",
+      "curie": "schema:name",
+      "count": 23856,
+      "sampleValues": [
+        "",
+        "<name>",
+        "Alice Candeias",
+        "Ana Gomes",
+        "Anna Chiara Trano"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/hasResult",
+      "curie": "sosa:hasResult",
+      "count": 22584,
+      "sampleValues": [
+        "_:f10_a002db38",
+        "_:f10_a0041bd1",
+        "_:f10_a004cc5a",
+        "_:f10_a00cee88",
+        "_:f10_a00e5f46"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/observedProperty",
+      "curie": "sosa:observedProperty",
+      "count": 20925,
+      "sampleValues": [
+        "_:f10_a002682e",
+        "_:f10_a0163dfe",
+        "_:f10_a01ad97a",
+        "_:f10_a01e66ac",
+        "_:f10_a0254e2c"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+      "curie": "sosa:hasFeatureOfInterest",
+      "count": 19112,
+      "sampleValues": [
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_1",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_11",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_12",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_13",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sample/EMOBON_AAOT_Wa_14"
+      ]
+    },
+    {
+      "iri": "https://schema.org/measurementTechnique",
+      "curie": "schema:measurementTechnique",
+      "count": 18186,
+      "sampleValues": [
+        "Aqualabo PHEHT probe",
+        "CTD",
+        "CTD SBE 19plusV2",
+        "CTD SBE911plusV2",
+        "CTD-system"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/2000/01/rdf-schema#label",
+      "curie": "rdfs:label",
+      "count": 15822,
+      "sampleValues": [
+        "",
+        "(1953). Limits of oceans and seas. 3rd edition. IHO Special Publication, 23. International Hydrog...",
+        "ASFA thesaurus",
+        "Aegean Sea (IHO Sea Area)",
+        "Belgian part of the North Sea (Marine Region) [deprecated: Has Preferred Alternative]"
+      ]
+    },
+    {
+      "iri": "https://schema.org/hasPart",
+      "curie": "schema:hasPart",
+      "count": 13277,
+      "sampleValues": [
+        "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.cmsearch.all.tblout.deoverlapped.bz2",
+        "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.fasta.bz2",
+        "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.motus.tsv.bz2",
+        "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.qc_summary",
+        "https://data.emobon.embrc.eu/analysis-results-cluster-01-crate/EMOBON_AAOT_Wa_1-ro-crate/DBB.merged.unfiltered_fasta.bz2"
+      ]
+    },
+    {
+      "iri": "https://schema.org/encodingFormat",
+      "curie": "schema:encodingFormat",
+      "count": 12151,
+      "sampleValues": [
+        "application/html",
+        "application/json-ld",
+        "application/x-bzip2",
+        "application/x-hdf5",
+        "application/zip"
+      ]
+    },
+    {
+      "iri": "https://schema.org/downloadUrl",
+      "curie": "schema:downloadUrl",
+      "count": 11870,
+      "sampleValues": [
+        "https://ftp.sra.ebi.ac.uk/vol1/run/ERR139/ERR13930537/DBB_AABVOSDA_1_1_HMNJKDSX3.UDI256_clean.fas...",
+        "https://ftp.sra.ebi.ac.uk/vol1/run/ERR139/ERR13930537/DBB_AABVOSDA_1_2_HMNJKDSX3.UDI256_clean.fas...",
+        "https://ftp.sra.ebi.ac.uk/vol1/run/ERR139/ERR13954066/DBB_AABCOSDA_4_1_HMGW5DSX3.UDI207_clean.fas...",
+        "https://ftp.sra.ebi.ac.uk/vol1/run/ERR139/ERR13954066/DBB_AABCOSDA_4_2_HMGW5DSX3.UDI207_clean.fas...",
+        "https://ftp.sra.ebi.ac.uk/vol1/run/ERR139/ERR13954067/DBB_AABDOSDA_4_1_HMGW5DSX3.UDI219_clean.fas..."
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "curie": "prov:wasAssociatedWith",
+      "count": 11315,
+      "sampleValues": [
+        "_:f10_a00397f4",
+        "_:f10_a004e14c",
+        "_:f10_a01b5107",
+        "_:f10_a01bf4a2",
+        "_:f10_a02b7999"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/taxonRank",
+      "curie": "dcterms:taxonRank",
+      "count": 11305,
+      "sampleValues": [
+        "class",
+        "family",
+        "genus",
+        "kingdom",
+        "order"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/scientificName",
+      "curie": "dcterms:scientificName",
+      "count": 11305,
+      "sampleValues": [
+        "Abarenicola",
+        "Abarenicola_affinis",
+        "Abedinium",
+        "Abedinium_dasypus",
+        "Abeoforma"
+      ]
+    },
+    {
+      "iri": "http://rs.tdwg.org/dwc/terms/higherClassification",
+      "curie": "dwc:higherClassification",
+      "count": 11302,
+      "sampleValues": [
+        "Archaea | ",
+        "Archaea |  | Candidatus_Altiarchaeota | ",
+        "Archaea |  | Candidatus_Bathyarchaeota |  |  |  | ",
+        "Archaea |  | Candidatus_Diapherotrites |  |  | ",
+        "Archaea |  | Candidatus_Diapherotrites |  |  |  | "
+      ]
+    },
+    {
+      "iri": "https://schema.org/contentSize",
+      "curie": "schema:contentSize",
+      "count": 11055,
+      "sampleValues": [
+        "1000",
+        "1000144",
+        "10004007",
+        "100052",
+        "100190"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/description",
+      "curie": "dcterms:description",
+      "count": 9960,
+      "sampleValues": [
+        "",
+        "Bioinformatics output catalogue of first cluster",
+        "Dataset catalogue for the rocrates in this repository: https://data.emobon.embrc.eu/analysis-resu...",
+        "EMOBON metagenome sediment sample from station BPNS collected on 2021-07-26 community collected m...",
+        "EMOBON metagenome sediment sample from station BPNS collected on 2021-08-25 community collected m..."
+      ]
+    },
+    {
+      "iri": "https://schema.org/identifier",
+      "curie": "schema:identifier",
+      "count": 8116,
+      "sampleValues": [
+        "http://purl.obolibrary.org/obo/ENVO_00000447",
+        "http://purl.obolibrary.org/obo/ENVO_00001999",
+        "http://purl.obolibrary.org/obo/ENVO_00002007",
+        "http://purl.obolibrary.org/obo/ENVO_00002042",
+        "http://purl.obolibrary.org/obo/ENVO_00002149"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#startedAtTime",
+      "curie": "prov:startedAtTime",
+      "count": 7162,
+      "sampleValues": [
+        "",
+        "2021-06-21",
+        "2021-08-05",
+        "2021-08-31",
+        "2021-10-12"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasInformedBy",
+      "curie": "prov:wasInformedBy",
+      "count": 6954,
+      "sampleValues": [
+        "_:f10_a0185f8a",
+        "_:f10_a02d0da7",
+        "_:f10_a02dc398",
+        "_:f10_a044176d",
+        "_:f10_a053c56e"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/isSampleOf",
+      "curie": "sosa:isSampleOf",
+      "count": 6191,
+      "sampleValues": [
+        "",
+        "coastal sea water [ENVO:00002150]",
+        "lagoon [ENVO_00000038]",
+        "marine water body [ENVO:00001999]",
+        "metagenome"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/format",
+      "curie": "dcterms:format",
+      "count": 5848,
+      "sampleValues": [
+        "edam:format_1929",
+        "edam:format_1930",
+        "edam:format_3746",
+        "edam:format_3749",
+        "application/x-tgz"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+      "curie": "emobon_sampling:environmentMaterial",
+      "count": 5835,
+      "sampleValues": [
+        "http://purl.obolibrary.org/obo/ENVO_00002007",
+        "http://purl.obolibrary.org/obo/ENVO_00002042",
+        "http://purl.obolibrary.org/obo/ENVO_00002149",
+        "http://purl.obolibrary.org/obo/ENVO_00002150",
+        "http://purl.obolibrary.org/obo/ENVO_00003065"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/2004/02/skos/core#related",
+      "curie": "skos:related",
+      "count": 5181,
+      "sampleValues": [
+        "http://vocab.nerc.ac.uk/collection/P01/current/DOXMZZXX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/NTRAZZXX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/NTRIZZXX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/TURBXXXX/",
+        "http://vocab.nerc.ac.uk/collection/P06/current/KGUM/"
+      ]
+    },
+    {
+      "iri": "https://schema.org/description",
+      "curie": "schema:description",
+      "count": 4794,
+      "sampleValues": [
+        "\nThis is a Research Object Crate containing results data from a MetaGOflow\nworkflow analysis of m...",
+        "\nThis is a Research Object Crate containing results data from a MetaGOflow\nworkflow analysis of m...",
+        "\nThis is a Research Object Crate containing results data from a MetaGOflow\nworkflow analysis of m...",
+        "\nThis is a Research Object Crate containing results data from a MetaGOflow\nworkflow analysis of m...",
+        "\nThis is a Research Object Crate containing results data from a MetaGOflow\nworkflow analysis of m..."
+      ]
+    },
+    {
+      "iri": "https://schema.org/additionalType",
+      "curie": "schema:additionalType",
+      "count": 4356,
+      "sampleValues": [
+        "https://data.emobon.embrc.eu/ns/core_vocab#blankSample",
+        "https://data.emobon.embrc.eu/ns/core_vocab#fieldSample",
+        "http://vocab.nerc.ac.uk/collection/S29/current/PE001525/"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+      "curie": "prov:wasGeneratedBy",
+      "count": 2869,
+      "sampleValues": [
+        "_:f10_a0084611",
+        "_:f10_a02407ae",
+        "_:f10_a043945d",
+        "_:f10_a07167c5",
+        "_:f10_a07a408e"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#storageTemp",
+      "curie": "emobon_sampling:storageTemp",
+      "count": 2774,
+      "sampleValues": [
+        "_:f10_a023d78c",
+        "_:f10_a117e7e6",
+        "_:f10_a16a0134",
+        "_:f10_a1c92ee2",
+        "_:f10_a2765e36"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#taxonomicName",
+      "curie": "emobon_sampling:taxonomicName",
+      "count": 2385,
+      "sampleValues": [
+        "",
+        "Metazoa",
+        "marine plankton metagenome",
+        "marine sediment metagenome",
+        "metagenome"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#taxonomicID",
+      "curie": "emobon_sampling:taxonomicID",
+      "count": 2385,
+      "sampleValues": [
+        "",
+        "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=1874687",
+        "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=256318",
+        "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=33208",
+        "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=412755"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#investigationType",
+      "curie": "emobon_sampling:investigationType",
+      "count": 2384,
+      "sampleValues": [
+        "",
+        "metagenome",
+        "mimarks-specimen"
+      ]
+    },
+    {
+      "iri": "https://schema.org/keywords",
+      "curie": "schema:keywords",
+      "count": 2349,
+      "sampleValues": [
+        "http://purl.obolibrary.org/obo/ENVO_00000447",
+        "http://purl.obolibrary.org/obo/ENVO_00001999",
+        "http://purl.obolibrary.org/obo/ENVO_00002007",
+        "http://purl.obolibrary.org/obo/ENVO_00002042",
+        "http://purl.obolibrary.org/obo/ENVO_00002149"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#origEmobonId",
+      "curie": "emobon_sampling:origEmobonId",
+      "count": 2281,
+      "sampleValues": [
+        "",
+        "EMO BON AAOT Wa 210622 0.22um_1",
+        "EMO BON AAOT Wa 210622 0.22um_2",
+        "EMO BON AAOT Wa 210622 0.22um_3",
+        "EMO BON AAOT Wa 210622 0.22um_4"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/sosa/isResultOf",
+      "curie": "sosa:isResultOf",
+      "count": 2273,
+      "sampleValues": [
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210622",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_210809",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_211015",
+        "http://data.emobon.embrc.eu/observatory-aaot-crate/water/sampling-event/AAOT_Wa_211214",
+        "http://data.emobon.embrc.eu/observatory-bergen-crate/water/sampling-event/Bergen_Wa_220426"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#sampleReplicate",
+      "curie": "emobon_sampling:sampleReplicate",
+      "count": 2178,
+      "sampleValues": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "blank_1"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#storageLoc",
+      "curie": "emobon_sampling:storageLoc",
+      "count": 2167,
+      "sampleValues": [
+        "",
+        "-80\u00b0C galeriens 1st shelf left",
+        "BBEBB, freezer 12",
+        "BIO upright -80C freezer; top shelf in upper section",
+        "Basement, New chest freezer -80C, Left side, Carton box"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#longStorage",
+      "curie": "emobon_sampling:longStorage",
+      "count": 2148,
+      "sampleValues": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#endedAtTime",
+      "curie": "prov:endedAtTime",
+      "count": 2147,
+      "sampleValues": [
+        "",
+        "2021-10-19",
+        "2021-10-20",
+        "2021-11-24",
+        "2022-02-02"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#bioCommunity",
+      "curie": "emobon_sampling:bioCommunity",
+      "count": 2070,
+      "sampleValues": [
+        "",
+        "macro",
+        "meio",
+        "micro"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#lowerFilterSize",
+      "curie": "emobon_sampling:lowerFilterSize",
+      "count": 1872,
+      "sampleValues": [
+        "_:f10_a046fa58",
+        "_:f10_a0fdec87",
+        "_:f10_a11db724",
+        "_:f10_a157cb21",
+        "_:f10_a1b159c8"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#hasSampleSize",
+      "curie": "emobon_sampling:hasSampleSize",
+      "count": 1825,
+      "sampleValues": [
+        "_:f10_a064219b",
+        "_:f10_a072f75f",
+        "_:f10_a0b082d9",
+        "_:f10_a1f74ec9",
+        "_:f10_a2d8f6c9"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#failure",
+      "curie": "emobon_sampling:failure",
+      "count": 1824,
+      "sampleValues": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#filterSizeRange",
+      "curie": "emobon_sampling:filterSizeRange",
+      "count": 1821,
+      "sampleValues": [
+        "0.2-3",
+        "10-200",
+        "20",
+        "20-2000",
+        "200"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#membrCut",
+      "curie": "emobon_sampling:membrCut",
+      "count": 1811,
+      "sampleValues": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#filtrationTime",
+      "curie": "emobon_sampling:filtrationTime",
+      "count": 1788,
+      "sampleValues": [
+        "_:f10_a06b615c",
+        "_:f10_a0fad3f4",
+        "_:f10_a1305e50",
+        "_:f10_a19523b5",
+        "_:f10_a1eba73f"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/2004/02/skos/core#narrower",
+      "curie": "skos:narrower",
+      "count": 1680,
+      "sampleValues": [
+        "http://vocab.nerc.ac.uk/collection/P09/current/PHAS/",
+        "http://vocab.nerc.ac.uk/collection/OD1/current/RADFLX/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/412ERXUD/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/412LRXUU/",
+        "http://vocab.nerc.ac.uk/collection/P01/current/443ERXUD/"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/dcat#theme",
+      "curie": "dcat:theme",
+      "count": 1629,
+      "sampleValues": [
+        "http://purl.obolibrary.org/obo/ExO_0000067",
+        "http://semanticscience.org/resource/SIO_001050",
+        "https://vocabularyserver.com/asfa/?tema=1150",
+        "https://vocabularyserver.com/asfa/?tema=2091",
+        "https://vocabularyserver.com/asfa/?tema=2185"
+      ]
+    },
+    {
+      "iri": "https://data.emobon.embrc.eu/ns/sampling#upperFilterSize",
+      "curie": "emobon_sampling:upperFilterSize",
+      "count": 1570,
+      "sampleValues": [
+        "_:f10_a17ed429",
+        "_:f10_a1d6167c",
+        "_:f10_a3109bf8",
+        "_:f10_a32de45e",
+        "_:f10_a3c502fa"
+      ]
+    },
+    {
+      "iri": "http://purl.org/dc/terms/conformsTo",
+      "curie": "dcterms:conformsTo",
+      "count": 1301,
+      "sampleValues": [
+        "https://data.emobon.embrc.eu/observatory-profile/latest",
+        "https://data.emobon.embrc.eu/analysis-results-profile/latest/",
+        "https://data.emobon.embrc.eu/ns/profile#graph-harvestable-partition",
+        "https://w3id.org/ro/crate",
+        "https://w3id.org/ro/crate/1.1"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/csvw#row",
+      "curie": "csvw:row",
+      "count": 1166,
+      "sampleValues": [
+        "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observation/EMOBON_NRMCB_So_1",
+        "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observation/EMOBON_NRMCB_So_11",
+        "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observation/EMOBON_NRMCB_So_12",
+        "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observation/EMOBON_NRMCB_So_13",
+        "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observation/EMOBON_NRMCB_So_14"
+      ]
+    },
+    {
+      "iri": "http://www.w3.org/ns/csvw#column",
+      "curie": "csvw:column",
+      "count": 1166,
+      "sampleValues": [
+        "http://data.emobon.embrc.eu/measured_metadata_schema#col_organism_count",
+        "http://data.emobon.embrc.eu/measured_metadata_schema#col_phaeopigments",
+        "http://data.emobon.embrc.eu/measured_metadata_schema#col_pigments"
+      ]
+    }
+  ],
+  "classLinks": [
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "predicate": "http://purl.org/dc/terms/title",
+      "objectClass": "(literal)",
+      "count": 24150805
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "predicate": "http://purl.org/dc/terms/identifier",
+      "objectClass": "(untyped)",
+      "count": 10977373
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "predicate": "http://purl.org/dc/terms/isPartOf",
+      "objectClass": "(untyped)",
+      "count": 10977373
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "predicate": "http://purl.org/dc/terms/type",
+      "objectClass": "(untyped)",
+      "count": 10977373
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#FunctionalAnnotation",
+      "predicate": "https://data.emobon.embrc.eu/ns/product#ofSample",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 10977373
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "http://purl.org/dc/terms/identifier",
+      "objectClass": "https://schema.org/Taxon",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "http://purl.org/dc/terms/isPartOf",
+      "objectClass": "(untyped)",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "https://data.emobon.embrc.eu/ns/product#geneticMarker",
+      "objectClass": "(untyped)",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "https://data.emobon.embrc.eu/ns/product#ofSample",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "https://data.emobon.embrc.eu/ns/product#otuID",
+      "objectClass": "(literal)",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://data.emobon.embrc.eu/ns/product#TaxonomicAnnotation",
+      "predicate": "https://data.emobon.embrc.eu/ns/product#rRNA",
+      "objectClass": "(literal)",
+      "count": 259303
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/sosa/hasResult",
+      "objectClass": "http://www.w3.org/ns/sosa/Result",
+      "count": 21394
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Result",
+      "predicate": "http://qudt.org/schema/qudt/numericValue",
+      "objectClass": "(literal)",
+      "count": 20763
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 18708
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "https://schema.org/measurementTechnique",
+      "objectClass": "(literal)",
+      "count": 18181
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Result",
+      "predicate": "http://qudt.org/schema/qudt/unit",
+      "objectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "count": 16610
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "objectClass": "(literal)",
+      "count": 14400
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/sosa/observedProperty",
+      "objectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "count": 14400
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/encodingFormat",
+      "objectClass": "(literal)",
+      "count": 11769
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "https://schema.org/hasPart",
+      "objectClass": "https://schema.org/MediaObject",
+      "count": 11762
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/downloadUrl",
+      "objectClass": "(literal)",
+      "count": 11687
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/name",
+      "objectClass": "(literal)",
+      "count": 11417
+    },
+    {
+      "subjectClass": "https://schema.org/Taxon",
+      "predicate": "http://purl.org/dc/terms/scientificName",
+      "objectClass": "(literal)",
+      "count": 11305
+    },
+    {
+      "subjectClass": "https://schema.org/Taxon",
+      "predicate": "http://purl.org/dc/terms/taxonRank",
+      "objectClass": "(literal)",
+      "count": 11305
+    },
+    {
+      "subjectClass": "https://schema.org/Taxon",
+      "predicate": "http://purl.org/dc/terms/title",
+      "objectClass": "(literal)",
+      "count": 11305
+    },
+    {
+      "subjectClass": "https://schema.org/Taxon",
+      "predicate": "http://rs.tdwg.org/dwc/terms/higherClassification",
+      "objectClass": "(literal)",
+      "count": 11302
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/contentSize",
+      "objectClass": "(literal)",
+      "count": 11055
+    },
+    {
+      "subjectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "predicate": "http://qudt.org/schema/qudt/numericValue",
+      "objectClass": "(literal)",
+      "count": 10781
+    },
+    {
+      "subjectClass": "https://schema.org/Person",
+      "predicate": "https://schema.org/name",
+      "objectClass": "(literal)",
+      "count": 10568
+    },
+    {
+      "subjectClass": "https://schema.org/Person",
+      "predicate": "https://schema.org/identifier",
+      "objectClass": "(literal)",
+      "count": 8075
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "objectClass": "https://schema.org/Person",
+      "count": 7757
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://purl.org/dc/terms/description",
+      "objectClass": "(literal)",
+      "count": 6958
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://purl.org/dc/terms/type",
+      "objectClass": "(literal)",
+      "count": 6958
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.w3.org/ns/prov#startedAtTime",
+      "objectClass": "(literal)",
+      "count": 6955
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "predicate": "http://purl.org/dc/terms/identifier",
+      "objectClass": "https://schema.org/PropertyValue",
+      "count": 6861
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/ns/sosa/isSampleOf",
+      "objectClass": "(literal)",
+      "count": 6191
+    },
+    {
+      "subjectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "predicate": "http://qudt.org/schema/qudt/unit",
+      "objectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "count": 5551
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "http://purl.org/dc/terms/format",
+      "objectClass": "(untyped)",
+      "count": 5485
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "predicate": "http://purl.org/dc/terms/identifier",
+      "objectClass": "(untyped)",
+      "count": 5272
+    },
+    {
+      "subjectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "predicate": "http://qudt.org/schema/qudt/unit",
+      "objectClass": "(untyped)",
+      "count": 5230
+    },
+    {
+      "subjectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "predicate": "http://www.w3.org/2004/02/skos/core#related",
+      "objectClass": "(untyped)",
+      "count": 5158
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+      "objectClass": "(literal)",
+      "count": 4851
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.w3.org/ns/prov#wasInformedBy",
+      "objectClass": "http://www.w3.org/ns/prov#Activity",
+      "count": 4191
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/description",
+      "objectClass": "(literal)",
+      "count": 3487
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/sosa/observedProperty",
+      "objectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "count": 3390
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://purl.org/dc/terms/description",
+      "objectClass": "(literal)",
+      "count": 2780
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#storageTemp",
+      "objectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "count": 2774
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/sosa/observedProperty",
+      "objectClass": "https://schema.org/PropertyValue",
+      "count": 2768
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+      "objectClass": "http://www.w3.org/ns/prov#Activity",
+      "count": 2767
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "objectClass": "https://schema.org/Person",
+      "count": 2763
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.w3.org/ns/prov#wasInformedBy",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 2763
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Result",
+      "predicate": "http://qudt.org/schema/qudt/unit",
+      "objectClass": "(untyped)",
+      "count": 2559
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#origEmobonId",
+      "objectClass": "(literal)",
+      "count": 2281
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "predicate": "http://purl.org/dc/terms/identifier",
+      "objectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "count": 2267
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#taxonomicID",
+      "objectClass": "(literal)",
+      "count": 2186
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#taxonomicName",
+      "objectClass": "(literal)",
+      "count": 2186
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#investigationType",
+      "objectClass": "(literal)",
+      "count": 2185
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/ns/sosa/isResultOf",
+      "objectClass": "http://www.w3.org/ns/sosa/Sampling",
+      "count": 2178
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#sampleReplicate",
+      "objectClass": "(literal)",
+      "count": 2178
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://schema.org/additionalType",
+      "objectClass": "(literal)",
+      "count": 2178
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://schema.org/additionalType",
+      "objectClass": "(untyped)",
+      "count": 2178
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#storageLoc",
+      "objectClass": "(literal)",
+      "count": 2167
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#longStorage",
+      "objectClass": "(literal)",
+      "count": 2148
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.w3.org/ns/prov#endedAtTime",
+      "objectClass": "(literal)",
+      "count": 2097
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#bioCommunity",
+      "objectClass": "(literal)",
+      "count": 1889
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#lowerFilterSize",
+      "objectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "count": 1872
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#hasSampleSize",
+      "objectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "count": 1825
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#failure",
+      "objectClass": "(literal)",
+      "count": 1824
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#filterSizeRange",
+      "objectClass": "(literal)",
+      "count": 1821
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#membrCut",
+      "objectClass": "(literal)",
+      "count": 1811
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#filtrationTime",
+      "objectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "count": 1788
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "https://schema.org/keywords",
+      "objectClass": "(literal)",
+      "count": 1702
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "https://schema.org/name",
+      "objectClass": "(literal)",
+      "count": 1631
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "http://www.w3.org/ns/dcat#theme",
+      "objectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "count": 1629
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "predicate": "http://purl.org/dc/terms/type",
+      "objectClass": "(literal)",
+      "count": 1602
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#upperFilterSize",
+      "objectClass": "http://qudt.org/schema/qudt/QuantityValue",
+      "count": 1570
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "https://schema.org/hasPart",
+      "objectClass": "https://schema.org/Dataset",
+      "count": 1508
+    },
+    {
+      "subjectClass": "http://www.w3.org/2004/02/skos/core#Concept",
+      "predicate": "http://www.w3.org/2004/02/skos/core#narrower",
+      "objectClass": "(untyped)",
+      "count": 1408
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/csvw#column",
+      "objectClass": "(untyped)",
+      "count": 1166
+    },
+    {
+      "subjectClass": "https://schema.org/Observation",
+      "predicate": "http://www.w3.org/ns/csvw#row",
+      "objectClass": "(untyped)",
+      "count": 1166
+    },
+    {
+      "subjectClass": "https://schema.org/Dataset",
+      "predicate": "https://schema.org/description",
+      "objectClass": "(literal)",
+      "count": 1103
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#storageTemp",
+      "objectClass": "(literal)",
+      "count": 1084
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sampling",
+      "predicate": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "objectClass": "https://schema.org/Person",
+      "count": 795
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sampling",
+      "predicate": "http://www.w3.org/ns/sosa/usedProcedure",
+      "objectClass": "http://www.w3.org/ns/sosa/Procedure",
+      "count": 788
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Procedure",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "objectClass": "(literal)",
+      "count": 778
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "https://schema.org/keywords",
+      "objectClass": "(literal)",
+      "count": 630
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/prov#Activity",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#storageLoc",
+      "objectClass": "(literal)",
+      "count": 596
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "objectClass": "(literal)",
+      "count": 596
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#filterSizeRange",
+      "objectClass": "(literal)",
+      "count": 595
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#sampleReplicate",
+      "objectClass": "(literal)",
+      "count": 595
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.w3.org/ns/sosa/hasResult",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 595
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sampling",
+      "predicate": "http://www.w3.org/ns/sosa/hasResult",
+      "objectClass": "http://www.w3.org/ns/sosa/Sample",
+      "count": 595
+    },
+    {
+      "subjectClass": "https://schema.org/MediaObject",
+      "predicate": "http://purl.org/dc/terms/conformsTo",
+      "objectClass": "(untyped)",
+      "count": 543
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#sampleDepth",
+      "objectClass": "(literal)",
+      "count": 541
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+      "objectClass": "https://schema.org/DefinedTerm",
+      "count": 509
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#hasSampleSize",
+      "objectClass": "(literal)",
+      "count": 459
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#filtrationTime",
+      "objectClass": "(literal)",
+      "count": 451
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sample",
+      "predicate": "http://www.embrc.eu/emobon/EmoBonOntology#upperFilterSize",
+      "objectClass": "(literal)",
+      "count": 451
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Sampling",
+      "predicate": "https://data.emobon.embrc.eu/ns/sampling#environmentMaterial",
+      "objectClass": "(literal)",
+      "count": 438
+    },
+    {
+      "subjectClass": "http://www.w3.org/ns/sosa/Procedure",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "objectClass": "(literal)",
+      "count": 405
+    }
+  ],
+  "vocabulary": [
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/A05/current/EV_SALIN/",
+      "label": "Salinity",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/C67/current/PIGX/",
+      "label": "pigments",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/CNDCZZ01/",
+      "label": "conduc",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/DOXMZZXX/",
+      "label": "diss_oxygen",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/NTRAZZXX/",
+      "label": "nitrate",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/NTRIZZXX/",
+      "label": "nitrite",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/TURBXXXX/",
+      "label": "Turbidity of water in the water body",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/PHOS/",
+      "label": "Phosphate concentration parameters in the water column",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/PHSD/",
+      "label": "Phaeopigment concentrations in sediment",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/SIGT/",
+      "label": "density",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/SLCA/",
+      "label": "silicate",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/TEMP/",
+      "label": "Temperature of the water column",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P09/current/REDS/",
+      "label": "REDOX POTENTIAL",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P35/current/EPC00009/",
+      "label": "Water body ammonium",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P35/current/EPC00108/",
+      "label": "Water body phaeopigments",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/S06/current/S0600274/",
+      "label": "pressure",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/S06/current/S0600278/",
+      "label": "ph",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/S27/current/CS002896/",
+      "label": "chlorophyll",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "https://vocab.lternet.edu/vocab/vocab/index.php?tema=530&/soil-temperature",
+      "label": "https://vocab.lternet.edu/vocab/vocab/index.php?tema=530&/soil-temperature",
+      "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "classCurie": "sosa:ObservableProperty"
+    },
+    {
+      "uri": "https://data.emobon.embrc.eu/ns/observableproperty_vocab#salSampledepth",
+      "label": "sea_subsurf_salinity",
+      "classIri": "https://schema.org/PropertyValue",
+      "classCurie": "schema:PropertyValue"
+    },
+    {
+      "uri": "https://data.emobon.embrc.eu/ns/observableproperty_vocab#salSurface",
+      "label": "sea_surf_salinity",
+      "classIri": "https://schema.org/PropertyValue",
+      "classCurie": "schema:PropertyValue"
+    },
+    {
+      "uri": "https://data.emobon.embrc.eu/ns/observableproperty_vocab#tempSampledepth",
+      "label": "sea_subsurf_temp",
+      "classIri": "https://schema.org/PropertyValue",
+      "classCurie": "schema:PropertyValue"
+    },
+    {
+      "uri": "https://data.emobon.embrc.eu/ns/observableproperty_vocab#tempSurface",
+      "label": "sea_surf_temp",
+      "classIri": "https://schema.org/PropertyValue",
+      "classCurie": "schema:PropertyValue"
+    },
+    {
+      "uri": "https://vocab.lternet.edu/vocab/vocab/index.php?tema=530",
+      "label": "sediment_temp",
+      "classIri": "https://schema.org/PropertyValue",
+      "classCurie": "schema:PropertyValue"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ExO_0000067",
+      "label": "measurement",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://semanticscience.org/resource/SIO_001050",
+      "label": "sample",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/A05/current/EV_SALIN/",
+      "label": "Salinity",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/C67/current/PIGX/",
+      "label": "pigments",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/CNDCZZ01/",
+      "label": "conduc",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/DOXMZZXX/",
+      "label": "diss_oxygen",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/NTRAZZXX/",
+      "label": "nitrate",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/NTRIZZXX/",
+      "label": "nitrite",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P01/current/TURBXXXX/",
+      "label": "Turbidity of water in the water body",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/PHOS/",
+      "label": "Phosphate concentration parameters in the water column",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/PHSD/",
+      "label": "Phaeopigment concentrations in sediment",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/SIGT/",
+      "label": "density",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/SLCA/",
+      "label": "silicate",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/TEMP/",
+      "label": "Temperature of the water column",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P02/current/VSRW/",
+      "label": "Visible waveband radiance and irradiance measurements in the water column",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/KGUM/",
+      "label": "Micromoles per kilogram",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/MSCM/",
+      "label": "MilliSiemens per centimetre",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UGKG/",
+      "label": "Grams per kilogram",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UGMC/",
+      "label": "Grams per cubic metre",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UGPL/",
+      "label": "Micrograms per litre",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UGRM/",
+      "label": "Grams",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/ULAA/",
+      "label": "Metres",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/ULIT/",
+      "label": "Litres",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UMES/",
+      "label": "MicroEinsteins per square metre per second",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UPAA/",
+      "label": "Degrees Celsius",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UPOX/",
+      "label": "Micromoles per litre",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/USTU/",
+      "label": "Nephelometric Turbidity Units",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P06/current/UUMV/",
+      "label": "Millivolts",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P09/current/PHAS/",
+      "label": "Phaeopigments in sediment",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://vocab.nerc.ac.uk/collection/P09/current/PHTF/",
+      "label": "PHAEOPIGMENTS VERTICAL FLUX",
+      "classIri": "http://www.w3.org/2004/02/skos/core#Concept",
+      "classCurie": "skos:Concept"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/19670",
+      "label": "Maronti Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3244",
+      "label": "The Wash",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3256",
+      "label": "St. Andrews Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3394",
+      "label": "Golfo de Mazarron",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3397",
+      "label": "Alicante Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3421",
+      "label": "Golf de Roses",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3487",
+      "label": "St-Tropez Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3488",
+      "label": "Fr\u00e9jus Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3549",
+      "label": "Talamone Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3550",
+      "label": "Follonica Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3589",
+      "label": "Milazzo Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3594",
+      "label": "Mondello Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3674",
+      "label": "Lakoni Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3675",
+      "label": "Argos Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3686",
+      "label": "Gera Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3857",
+      "label": "Finike Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3858",
+      "label": "Antalya Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3859",
+      "label": "Iskenderun Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3863",
+      "label": "Akrotirion Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3864",
+      "label": "Morfou Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3865",
+      "label": "Ammochostos Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3866",
+      "label": "Bay of Haifa",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3873",
+      "label": "Tina Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3874",
+      "label": "Abu Qir Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3875",
+      "label": "Arab Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3876",
+      "label": "Kanayis Bay",
+      "classIri": "http://marineregions.org/ns/placetypes#Bay",
+      "classCurie": "mr_placetypes:Bay"
+    },
+    {
+      "uri": "file:///github/workspace/README.md",
+      "label": "file:///github/workspace/README.md",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/all-triples.ttl",
+      "label": "file:///github/workspace/all-triples.ttl",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/data-quality-control/dqc.csv",
+      "label": "file:///github/workspace/data-quality-control/dqc.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/data-quality-control/logfile",
+      "label": "file:///github/workspace/data-quality-control/logfile",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/data-quality-control/report.csv",
+      "label": "file:///github/workspace/data-quality-control/report.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/sediment_measured.csv",
+      "label": "file:///github/workspace/logsheets/filtered/sediment_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/sediment_observatory.csv",
+      "label": "file:///github/workspace/logsheets/filtered/sediment_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/sediment_sampling.csv",
+      "label": "file:///github/workspace/logsheets/filtered/sediment_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/water_measured.csv",
+      "label": "file:///github/workspace/logsheets/filtered/water_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/water_observatory.csv",
+      "label": "file:///github/workspace/logsheets/filtered/water_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/filtered/water_sampling.csv",
+      "label": "file:///github/workspace/logsheets/filtered/water_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/sediment_measured.csv",
+      "label": "file:///github/workspace/logsheets/sediment_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/sediment_observatory.csv",
+      "label": "file:///github/workspace/logsheets/sediment_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/sediment_sampling.csv",
+      "label": "file:///github/workspace/logsheets/sediment_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/sediment_measured.csv",
+      "label": "file:///github/workspace/logsheets/transformed/sediment_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/sediment_observatory.csv",
+      "label": "file:///github/workspace/logsheets/transformed/sediment_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/sediment_sampling.csv",
+      "label": "file:///github/workspace/logsheets/transformed/sediment_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/water_measured.csv",
+      "label": "file:///github/workspace/logsheets/transformed/water_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/water_observatory.csv",
+      "label": "file:///github/workspace/logsheets/transformed/water_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/transformed/water_sampling.csv",
+      "label": "file:///github/workspace/logsheets/transformed/water_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/water_measured.csv",
+      "label": "file:///github/workspace/logsheets/water_measured.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/water_observatory.csv",
+      "label": "file:///github/workspace/logsheets/water_observatory.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "file:///github/workspace/logsheets/water_sampling.csv",
+      "label": "file:///github/workspace/logsheets/water_sampling.csv",
+      "classIri": "http://schema.org/MediaObject",
+      "classCurie": "http://schema.org/MediaObject"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#contains",
+      "label": "Contains",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#containsSourceOf",
+      "label": "Contains source of",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#containsWatercourse",
+      "label": "Contains watercourse",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#flowsInto",
+      "label": "Flows into",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#flowsThrough",
+      "label": "Flows through",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#hasAdministrativePart",
+      "label": "Has administrative part",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#hasPreferredAlternative",
+      "label": "Has preferred alternative",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#hasTributary",
+      "label": "Has tributary",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isAdministrativePartOf",
+      "label": "Is administrative part of",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isInfluencedBy",
+      "label": "Is influenced by",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isPartOf",
+      "label": "Is part of",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isPartlyPartOf",
+      "label": "Is partly part of",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isPreferredAlternativeOf",
+      "label": "Is preferred alternative of",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isRelatedTo",
+      "label": "Is related to",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isReplacedBy",
+      "label": "Is replaced by",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#partlyContains",
+      "label": "Partly contains",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#replaces",
+      "label": "Replaces",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#risesIn",
+      "label": "Rises in",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#hasGeometry",
+      "label": "Has geometry",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#inContextOf",
+      "label": "Context",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#influences",
+      "label": "Influences",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "http://marineregions.org/ns/ontology#isAdjacentTo",
+      "label": "Is adjacent to",
+      "classIri": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "classCurie": "owl:ObjectProperty"
+    },
+    {
+      "uri": "https://www.embrc.eu/emo-bon",
+      "label": "EMO BON",
+      "classIri": "https://schema.org/Project",
+      "classCurie": "schema:Project"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observatory/AAOT",
+      "label": "http://data.emobon.embrc.eu/observatory-aaot-crate/water/observatory/AAOT",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/sediment/observatory/BPNS",
+      "label": "http://data.emobon.embrc.eu/observatory-bpns-crate/sediment/observatory/BPNS",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/water/observatory/BPNS",
+      "label": "http://data.emobon.embrc.eu/observatory-bpns-crate/water/observatory/BPNS",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-emt21-crate/sediment/observatory/EMT21",
+      "label": "http://data.emobon.embrc.eu/observatory-emt21-crate/sediment/observatory/EMT21",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-emt21-crate/water/observatory/EMT21",
+      "label": "http://data.emobon.embrc.eu/observatory-emt21-crate/water/observatory/EMT21",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-esc68n-crate/water/observatory/ESC68N",
+      "label": "http://data.emobon.embrc.eu/observatory-esc68n-crate/water/observatory/ESC68N",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-hcmr-1-crate/water/observatory/HCMR-1",
+      "label": "http://data.emobon.embrc.eu/observatory-hcmr-1-crate/water/observatory/HCMR-1",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-iuieilat-crate/water/observatory/IUIEilat",
+      "label": "http://data.emobon.embrc.eu/observatory-iuieilat-crate/water/observatory/IUIEilat",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-lmo-crate/water/observatory/LMO",
+      "label": "http://data.emobon.embrc.eu/observatory-lmo-crate/water/observatory/LMO",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-mbal4-crate/water/observatory/MBAL4",
+      "label": "http://data.emobon.embrc.eu/observatory-mbal4-crate/water/observatory/MBAL4",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observatory/NRMCB",
+      "label": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observatory/NRMCB",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/water/observatory/NRMCB",
+      "label": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/water/observatory/NRMCB",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-oob-crate/sediment/observatory/OOB",
+      "label": "http://data.emobon.embrc.eu/observatory-oob-crate/sediment/observatory/OOB",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-osd74-crate/water/observatory/OSD74",
+      "label": "http://data.emobon.embrc.eu/observatory-osd74-crate/water/observatory/OSD74",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-piegetxo-crate/water/observatory/PiEGetxo",
+      "label": "http://data.emobon.embrc.eu/observatory-piegetxo-crate/water/observatory/PiEGetxo",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-rformosa-crate/sediment/observatory/RFormosa",
+      "label": "http://data.emobon.embrc.eu/observatory-rformosa-crate/sediment/observatory/RFormosa",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-rformosa-crate/water/observatory/RFormosa",
+      "label": "http://data.emobon.embrc.eu/observatory-rformosa-crate/water/observatory/RFormosa",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-roskogo-crate/sediment/observatory/ROSKOGO",
+      "label": "http://data.emobon.embrc.eu/observatory-roskogo-crate/sediment/observatory/ROSKOGO",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-roskogo-crate/water/observatory/ROSKOGO",
+      "label": "http://data.emobon.embrc.eu/observatory-roskogo-crate/water/observatory/ROSKOGO",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-vb-crate/water/observatory/VB",
+      "label": "http://data.emobon.embrc.eu/observatory-vb-crate/water/observatory/VB",
+      "classIri": "https://data.emobon.embrc.eu/ns/core#Observatory",
+      "classCurie": "emobon:Observatory"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/1905",
+      "label": "Mediterranean Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/1912",
+      "label": "North Atlantic Ocean",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2350",
+      "label": "Noordzee",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2351",
+      "label": "Celtic Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2357",
+      "label": "Irish Sea and St. George's Channel",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2359",
+      "label": "Bay of Biscay",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2379",
+      "label": "Skagerrak",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3314",
+      "label": "Adriatic Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3315",
+      "label": "Aegean Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3322",
+      "label": "Balearic Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3324",
+      "label": "Alboran Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3346",
+      "label": "Strait of Gibraltar",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3351",
+      "label": "Ionian Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3363",
+      "label": "Ligurian Sea",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3386",
+      "label": "Mar Tirreno",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/4279",
+      "label": "Mediterranean Sea - Western Basin",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/4280",
+      "label": "Mediterranean Sea - Eastern Basin",
+      "classIri": "http://marineregions.org/ns/placetypes#IHOSeaArea",
+      "classCurie": "mr_placetypes:IHOSeaArea"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00000447",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00000447",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00001999",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00001999",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00002007",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00002007",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00002042",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00002042",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00002149",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00002149",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00002150",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00002150",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_00003065",
+      "label": "http://purl.obolibrary.org/obo/ENVO_00003065",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_01000023",
+      "label": "http://purl.obolibrary.org/obo/ENVO_01000023",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_01000024",
+      "label": "http://purl.obolibrary.org/obo/ENVO_01000024",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_01000044",
+      "label": "http://purl.obolibrary.org/obo/ENVO_01000044",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_02000049",
+      "label": "http://purl.obolibrary.org/obo/ENVO_02000049",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://purl.obolibrary.org/obo/ENVO_03000034",
+      "label": "http://purl.obolibrary.org/obo/ENVO_03000034",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "https://inspire.ec.europa.eu/metadata-codelist/TopicCategory/biota",
+      "label": "Biota",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=1874687",
+      "label": "marine plankton metagenome",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=256318",
+      "label": "metagenome",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=33208",
+      "label": "Metazoa",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "https://www.ncbi.nlm.nih.gov/taxonomy/browser/wwwtax.cgi?id=412755",
+      "label": "marine sediment metagenome",
+      "classIri": "https://schema.org/DefinedTerm",
+      "classCurie": "schema:DefinedTerm"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/2360",
+      "label": "Cadiz Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3452",
+      "label": "Gulf of Lion",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3554",
+      "label": "Terracina Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3555",
+      "label": "Gaeta Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3558",
+      "label": "Golfo di Napoli",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3560",
+      "label": "Salerno Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3562",
+      "label": "Palicastro Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3563",
+      "label": "San Eufemia Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3564",
+      "label": "Gioia Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3591",
+      "label": "Gulf of Termini Imerese",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3592",
+      "label": "Palermo Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3678",
+      "label": "Saronic Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3679",
+      "label": "Euboia Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3680",
+      "label": "Pagasitikos Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3681",
+      "label": "Thermaikos Gulf",
+      "classIri": "http://marineregions.org/ns/placetypes#Gulf",
+      "classCurie": "mr_placetypes:Gulf"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/sediment/observatory/5669",
+      "label": "European Marine Biological Resource Centre",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/water/observatory/5669",
+      "label": "European Marine Biological Resource Centre",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-hcmr-1-crate/water/observatory/5669",
+      "label": "European Marine Biological Resource Centre\ndefinition: the organization responsible for the curation, integrity, publication and use of generated data",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/sediment/observatory/5669",
+      "label": "European Marine Biological Resource Centre",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-nrmcb-crate/water/observatory/5669",
+      "label": "European Marine Biological Resource Centre",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://edmo.seadatanet.org/report/2248",
+      "label": "Katholieke Universiteit Leuven",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://edmo.seadatanet.org/report/422",
+      "label": "Flanders Marine Institute (VLIZ)",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://edmo.seadatanet.org/report/432",
+      "label": "Royal Belgian Institute of Natural Sciences",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://edmo.seadatanet.org/report/449",
+      "label": "Ghent University",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://edmo.seadatanet.org/report/5669",
+      "label": "European Marine Biological Resource Centre (EMBRC-ERIC)",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://ror.org/0038zss60",
+      "label": "European Marine Biological Resource Centre",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://www.ugent.be",
+      "label": "Ghent University",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "https://www.vliz.be",
+      "label": "Flanders Marine Institute",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/sediment/observatory/BPNS#observatory_collection",
+      "label": "http://data.emobon.embrc.eu/observatory-bpns-crate/sediment/observatory/BPNS#observatory_collection",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://data.emobon.embrc.eu/observatory-bpns-crate/water/observatory/BPNS#observatory_collection",
+      "label": "http://data.emobon.embrc.eu/observatory-bpns-crate/water/observatory/BPNS#observatory_collection",
+      "classIri": "https://schema.org/Organization",
+      "classCurie": "schema:Organization"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3255",
+      "label": "May Island",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3329",
+      "label": "Corsica",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3330",
+      "label": "Sardinia",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3338",
+      "label": "Crete",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3383",
+      "label": "Sicily",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3556",
+      "label": "Capri",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3561",
+      "label": "Ventotene",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3583",
+      "label": "Ustica",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3685",
+      "label": "Lesbos",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    },
+    {
+      "uri": "http://marineregions.org/mrgid/3703",
+      "label": "Ikaria",
+      "classIri": "http://marineregions.org/ns/placetypes#Island",
+      "classCurie": "mr_placetypes:Island"
+    }
+  ],
+  "card": {
+    "title": "EMO-BON Dataset Catalogue",
+    "tripleCount": 81497114,
+    "termCount": 11807621,
+    "checksum": null,
+    "vocabularies": [
+      "http://edamontology.org/",
+      "http://example.org/travharv/ns/",
+      "http://marineregions.org/ns/ontology#",
+      "http://marineregions.org/ns/placetypes#",
+      "http://pcdm.org/models#",
+      "http://purl.org/dc/terms/",
+      "http://qudt.org/schema/qudt/",
+      "http://rdfs.org/ns/void#",
+      "http://rs.tdwg.org/dwc/terms/",
+      "http://schema.org/",
+      "http://www.ebi.ac.uk/efo/",
+      "http://www.embrc.eu/emobon/EmoBonOntology#",
+      "http://www.opengis.net/ont/geosparql#",
+      "http://www.opengis.net/ont/sf#",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "http://www.w3.org/2000/01/rdf-schema#",
+      "http://www.w3.org/2002/07/owl#",
+      "http://www.w3.org/2004/02/skos/core#",
+      "http://www.w3.org/ns/csvw#",
+      "http://www.w3.org/ns/dcat#",
+      "http://www.w3.org/ns/prov#",
+      "http://www.w3.org/ns/shacl#",
+      "http://www.w3.org/ns/sosa/",
+      "http://xmlns.com/foaf/0.1/",
+      "https://data.emobon.embrc.eu/ns/core#",
+      "https://data.emobon.embrc.eu/ns/product#",
+      "https://data.emobon.embrc.eu/ns/sampling#",
+      "https://schema.org/"
+    ]
+  }
+}
