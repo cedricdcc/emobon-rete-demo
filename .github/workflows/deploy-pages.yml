@@ -15,7 +15,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -36,15 +36,26 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Download published emobon.rete from data-latest release
+        if: ${{ !(github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data)) }}
+        run: |
+          curl -fL --retry 3 "https://github.com/cedricdcc/emobon-rete-demo/releases/download/data-latest/emobon.rete" -o public/emobon.rete
+
       - name: Refresh EMO-BON RDF & rebuild emobon.rete
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p .harvest/output
-          docker run --rm --volume "${{ github.workspace }}/harvest/harvest-emobon-dcat.yml:/ddcat/config/harvest-emobon-dcat.yml:ro" --volume "${{ github.workspace }}/.harvest/output:/resultsroot" ghcr.io/emo-bon/emobon_ddcat:latest
-          docker run --rm -v "${{ github.workspace }}:/data" -w /data ghcr.io/caviri/rete-cli:latest validate /data/.harvest/output/emobon-dcat-dump.ttl
-          docker run --rm -v "${{ github.workspace }}:/data" -w /data ghcr.io/caviri/rete-cli:latest build /data/.harvest/output/emobon-dcat-dump.ttl -o /data/public/emobon.rete --pyramid-algo types --card --title "EMO-BON Dataset Catalogue" --label-index --text-index
+          node scripts/harvest-stream.mjs
+          mkdir -p .harvest/out
+          find .harvest/ttl -type f \( -name '*.ttl' -o -name '*.ttl.gz' \) > .harvest/ttl-list.txt
+          docker run --rm -v "${{ github.workspace }}:/data" -w /data ghcr.io/caviri/rete-cli:latest build $(cat .harvest/ttl-list.txt | sed 's|^|/data/|') -o /data/public/emobon.rete --pyramid-algo types --card --title "EMO-BON Dataset Catalogue" --label-index --text-index --memory-budget-mb 4096
           docker run --rm -v "${{ github.workspace }}:/data" -w /data ghcr.io/caviri/rete-cli:latest verify /data/public/emobon.rete
           python3 scripts/generate_schema_context.py
+          gh release upload data-latest public/emobon.rete public/schema-context.json --repo "${{ github.repository }}" --clobber
 
       - name: Install dependencies
         run: npm ci

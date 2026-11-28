@@ -164,7 +164,9 @@ export function App() {
         import.meta.env.BASE_URL,
         window.location.origin,
       ).href;
-      const reteUrl = new URL("emobon.rete", baseHref).href;
+      const reteUrl =
+        import.meta.env.VITE_RETE_URL?.trim() ||
+        new URL("emobon.rete", baseHref).href;
       const schemaUrl = new URL("schema-context.json", baseHref).href;
 
       const [meta, schemaRes] = await Promise.all([
