@@ -58,6 +58,9 @@ jobs:
           gh release upload data-latest public/emobon.rete public/schema-context.json --repo "${{ github.repository }}" --clobber
 
       - name: Install dependencies
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: npm ci
 
       - name: Typecheck, test, and build static site
