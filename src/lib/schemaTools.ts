@@ -1,99 +1,25 @@
 import type {
-  SchemaClassEntry,
-  SchemaClassLink,
   SchemaContext,
-  SchemaPredicateEntry,
   VocabularyEntry,
 } from "../types/rdf.ts";
-
-function shortenIriLocal(
-  iri: string,
-  prefixes?: Record<string, string>,
-): string {
-  if (!iri) return "";
-  if (prefixes) {
-    let bestPrefix = "";
-    let bestNs = "";
-    for (const [pfx, ns] of Object.entries(prefixes)) {
-      if (iri.startsWith(ns) && ns.length > bestNs.length) {
-        bestPrefix = pfx;
-        bestNs = ns;
-      }
-    }
-    if (bestPrefix) {
-      const local = iri.slice(bestNs.length);
-      if (local && !local.includes(" ")) {
-        return `${bestPrefix}:${local}`;
-      }
-    }
-  }
-  return iri;
-}
-
-const GENERIC_SYNONYMS: Record<string, string[]> = {
-  variable: ["variable", "measured", "property", "parameter", "observation", "value", "env"],
-  variables: ["variable", "measured", "property", "parameter", "observation", "value"],
-  env: ["variable", "measured", "property", "definedterm", "envo"],
-  environmental: ["variable", "measured", "property", "definedterm", "envo"],
-  measurement: ["measurement", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured", "property", "value"],
-  measurements: ["measurements", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured", "property", "value"],
-  surface: ["surface", "surf", "variable", "measured"],
-  surf: ["surf", "surface", "variable", "measured"],
-  subsurface: ["subsurface", "subsurf", "sampledepth"],
-  temperature: ["temperature", "temp", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured"],
-  temp: ["temp", "temperature", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured"],
-  salinity: ["salinity", "sal", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured"],
-  sal: ["sal", "salinity", "numeric", "qudt", "sosa", "observed", "observation", "result", "unit", "variable", "measured"],
-  highest: ["numeric", "value", "qudt", "observation", "result", "size"],
-  lowest: ["numeric", "value", "qudt", "observation", "result", "size"],
-  conductivity: ["conductivity", "conduc", "variable", "measured"],
-  dissolved: ["dissolved", "diss", "doxm"],
-  oxygen: ["oxygen", "doxm", "diss"],
-  observatory: ["observatory", "obs", "spatial", "location", "crate"],
-  observatories: ["observatory", "obs", "spatial", "location", "crate"],
-  location: ["spatial", "bbox", "geometry", "wkt", "place", "location", "geo"],
-  coordinates: ["spatial", "bbox", "geometry", "wkt", "location", "point"],
-  where: ["spatial", "bbox", "location", "place", "url"],
-  map: ["spatial", "bbox", "geometry", "wkt", "location"],
-  file: ["media", "download", "content", "encoding", "format", "part", "size"],
-  files: ["media", "download", "content", "encoding", "format", "part", "size"],
-  format: ["encoding", "format", "mime", "media"],
-  size: ["content", "size", "bytes"],
-  person: ["person", "creator", "contributor", "author", "name", "mbox", "email"],
-  people: ["person", "creator", "contributor", "author", "name", "mbox", "email"],
-  author: ["creator", "contributor", "person", "name"],
-  contact: ["contact", "email", "mbox", "url", "person", "organization"],
-  organization: ["organization", "publisher", "provider", "maintainer", "affiliation"],
-  publisher: ["publisher", "organization", "provider"],
-  topic: ["theme", "keyword", "concept", "label"],
-  theme: ["theme", "concept", "preflabel", "keyword"],
-  software: ["software", "application", "version", "instrument", "member"],
-  tool: ["software", "application", "instrument", "version"],
-  date: ["date", "published", "modified", "generated", "temporal", "time"],
-};
+import {
+  GRAMMATICAL_STOPWORDS,
+  humanizeIdentifier,
+  lightStem,
+  sanitizeSchemaContext,
+  shortenWithPrefixes,
+  splitStructuralTokens,
+} from "./schemaSanitizer.ts";
 
 export function expandQueryTokens(query: string): string[] {
-  const raw = query
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .toLowerCase()
-    .split(/[^a-z0-9_-]+/)
-    .filter((t) => t.length >= 2);
-
-  const expanded = new Set<string>(raw);
-  for (const tok of raw) {
-    const syns = GENERIC_SYNONYMS[tok];
-    if (syns) {
-      for (const s of syns) expanded.add(s);
-    }
+  const tokens = splitStructuralTokens(query, { keepStopwords: false });
+  const expanded = new Set<string>();
+  for (const tok of tokens) {
+    expanded.add(tok);
+    const stem = lightStem(tok);
+    if (stem.length >= 2) expanded.add(stem);
   }
   return Array.from(expanded);
-}
-
-function tokenizeText(text: string): string {
-  return text
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/[_/:.#-]+/g, " ")
-    .toLowerCase();
 }
 
 export interface VocabularySearchHit {
@@ -101,87 +27,30 @@ export interface VocabularySearchHit {
   score: number;
 }
 
-const VOCAB_ABBREV_SYNONYMS: Record<string, string[]> = {
-  surface: ["surf", "surface"],
-  surf: ["surface", "surf"],
-  subsurface: ["subsurf", "sampledepth", "subsurface"],
-  subsurf: ["subsurface", "sampledepth", "subsurf"],
-  temperature: ["temp", "temperature"],
-  temp: ["temperature", "temp"],
-  salinity: ["sal", "salinity"],
-  sal: ["salinity", "sal"],
-  conductivity: ["conduc", "conductivity"],
-  dissolved: ["diss", "doxm", "dissolved"],
-  oxygen: ["doxm", "diss", "oxygen"],
-  chlorophyll: ["chlorophyll", "chl"],
-  nitrate: ["nitrate", "ntra"],
-  nitrite: ["nitrite", "ntri"],
-  silicate: ["silicate", "slca"],
-  density: ["density", "sigt"],
-  water: ["water", "sea"],
-};
-
-const VOCAB_STOPWORDS = new Set([
-  "the",
-  "and",
-  "for",
-  "with",
-  "from",
-  "that",
-  "this",
-  "what",
-  "which",
-  "where",
-  "when",
-  "who",
-  "how",
-  "have",
-  "has",
-  "are",
-  "was",
-  "were",
-  "highest",
-  "lowest",
-  "average",
-  "mean",
-  "most",
-  "least",
-  "measurement",
-  "measurements",
-  "measured",
-  "observatory",
-  "observatories",
-  "station",
-  "stations",
-  "value",
-  "values",
-  "data",
-  "dataset",
-  "datasets",
-  "catalogue",
-  "catalog",
-]);
-
-const VOCAB_ABBREV_WORDS = new Set([
-  "temp",
-  "sal",
-  "surf",
-  "subsurf",
-  "sampledepth",
-  "conduc",
-  "diss",
-  "doxm",
-  "chl",
-  "ntra",
-  "ntri",
-  "slca",
-  "sigt",
-]);
-
-function splitWords(text: string): string[] {
-  return tokenizeText(text)
-    .split(/[^a-z0-9]+/)
-    .filter((w) => w.length >= 2);
+function scoreTokenAgainstWord(
+  qTok: string,
+  qStem: string,
+  word: string,
+  idfWeight: number,
+): number {
+  const wStem = lightStem(word);
+  if (word === qTok) return 4.5 * idfWeight;
+  if (wStem === qStem && qStem.length >= 3) return 3.8 * idfWeight;
+  // Structural abbreviation match: short label token (e.g. "surf", "temp", "sal", "conduc", "diss")
+  // is a prefix of the longer query token ("surface", "temperature", "salinity", etc.).
+  // Asymmetric check prevents "temperature" from falsely matching "temporal".
+  if (word.length >= 3 && qTok.length > word.length && qTok.startsWith(word)) {
+    const coverage = word.length / qTok.length;
+    return (2.2 + 1.8 * coverage) * idfWeight;
+  }
+  if (
+    qTok.length >= 5 &&
+    word.length >= 5 &&
+    (word.startsWith(qTok) || (word.startsWith(qStem) && qStem.length >= 4))
+  ) {
+    return 2.6 * idfWeight;
+  }
+  return 0;
 }
 
 export function searchVocabulary(
@@ -189,90 +58,97 @@ export function searchVocabulary(
   query: string,
   limit = 8,
 ): VocabularySearchHit[] {
-  const vocab = schema.vocabulary ?? [];
+  const sanitized = sanitizeSchemaContext(schema);
+  const vocab = sanitized.vocabulary;
   if (vocab.length === 0) return [];
-  const rawTokens = query
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .toLowerCase()
-    .split(/[^a-z0-9_-]+/)
-    .filter((t) => t.length >= 2 && !VOCAB_STOPWORDS.has(t));
-  if (rawTokens.length === 0) return [];
 
-  const synTokens = new Set<string>();
-  for (const tok of rawTokens) {
-    const syns = VOCAB_ABBREV_SYNONYMS[tok];
-    if (syns) {
-      for (const s of syns) {
-        if (!rawTokens.includes(s)) synTokens.add(s);
+  const qTokens = splitStructuralTokens(query, { keepStopwords: false });
+  if (qTokens.length === 0) return [];
+
+  // Identify query tokens that directly name a schema class (e.g. "observatories", "samples", "files")
+  // so they carry lower weight when matching controlled-vocabulary *instances/properties*.
+  const classNameStems = new Set<string>();
+  for (const cp of sanitized.classes) {
+    if (cp.isOpaque) continue;
+    for (const alias of cp.aliases) {
+      for (const tok of splitStructuralTokens(humanizeIdentifier(alias), {
+        keepStopwords: false,
+      })) {
+        classNameStems.add(tok);
+        classNameStems.add(lightStem(tok));
       }
     }
   }
-  const allTokens = Array.from(new Set([...rawTokens, ...synTokens]));
+
+  // Compute vocabulary-specific IDF so tokens shared by many vocab items (e.g. "marine")
+  // don't outrank specific terms (e.g. "temp", "salinity", "chlorophyll").
+  const vocabDf = new Map<string, number>();
+  for (const v of vocab) {
+    const uniq = new Set<string>();
+    for (const w of splitStructuralTokens(v.label, { keepStopwords: false })) {
+      uniq.add(w);
+      uniq.add(lightStem(w));
+    }
+    for (const u of uniq) vocabDf.set(u, (vocabDf.get(u) ?? 0) + 1);
+  }
+
+  const queryPairs = qTokens.map((t) => {
+    const stem = lightStem(t);
+    const isClassNoun = classNameStems.has(t) || classNameStems.has(stem);
+    const dfVal = vocabDf.get(t) ?? vocabDf.get(stem) ?? 0;
+    const vIdf = Math.log(1 + (vocab.length - dfVal + 0.5) / (dfVal + 0.5));
+    const baseIdf = sanitized.idf.get(t) ?? sanitized.idf.get(stem) ?? 1.8;
+    const idf = (0.5 * vIdf + 0.5 * baseIdf) * (isClassNoun ? 0.35 : 1.0);
+    return { tok: t, stem, idf, isClassNoun };
+  });
 
   const scored: VocabularySearchHit[] = [];
   for (const entry of vocab) {
-    const uriFragment = entry.uri.split(/[/#]/).filter(Boolean).slice(-2).join(" ");
-    const labelWords = splitWords(entry.label);
-    const fragWords = splitWords(uriFragment);
-    const clsWords = splitWords(entry.classCurie);
+    const uriParts = entry.uri
+      .split(/[/#&?=]+/)
+      .filter((s) => s && !/^https?:$/i.test(s) && !s.startsWith("index.php"));
+    const lastSeg = uriParts[uriParts.length - 1] ?? "";
+    const uriFragment = /^\d+$/.test(lastSeg) ? "" : lastSeg;
+
+    const labelWords = splitStructuralTokens(entry.label, { keepStopwords: false });
+    const fragWords = splitStructuralTokens(uriFragment, { keepStopwords: false });
+    const clsWords = splitStructuralTokens(humanizeIdentifier(entry.classCurie), {
+      keepStopwords: false,
+    });
 
     let score = 0;
     let distinctHits = 0;
-    let abbrevBonusApplied = false;
+    let nonClassHits = 0;
 
-    for (const tok of allTokens) {
-      const isRaw = rawTokens.includes(tok);
-      let hit = false;
-
-      if (isRaw) {
-        if (labelWords.some((w) => w === tok)) {
-          score += 5;
-          hit = true;
-        } else if (
-          tok.length >= 5 &&
-          labelWords.some((w) => w.startsWith(tok) || (w.length >= 4 && tok.startsWith(w)))
-        ) {
-          score += 3;
-          hit = true;
-        }
-
-        if (fragWords.some((w) => w === tok)) {
-          score += 4;
-          hit = true;
-        } else if (
-          tok.length >= 5 &&
-          fragWords.some((w) => w.startsWith(tok) || (w.length >= 4 && tok.startsWith(w)))
-        ) {
-          score += 2.5;
-          hit = true;
-        }
-      } else {
-        // Synonym expansion requires exact word boundary match so "temp" never matches "temporal"
-        if (labelWords.some((w) => w === tok)) {
-          score += 4;
-          hit = true;
-        }
-        if (fragWords.some((w) => w === tok)) {
-          score += 3.5;
-          hit = true;
-        }
-        if (hit && !abbrevBonusApplied && VOCAB_ABBREV_WORDS.has(tok)) {
-          score += 1.5;
-          abbrevBonusApplied = true;
-        }
+    for (const q of queryPairs) {
+      let bestLabel = 0;
+      for (const w of labelWords) {
+        const s = scoreTokenAgainstWord(q.tok, q.stem, w, q.idf);
+        if (s > bestLabel) bestLabel = s;
       }
 
-      if (hit) distinctHits += 1;
+      let bestFrag = 0;
+      for (const w of fragWords) {
+        const s = scoreTokenAgainstWord(q.tok, q.stem, w, q.idf) * 0.85;
+        if (s > bestFrag) bestFrag = s;
+      }
+
+      const bestTokScore = Math.max(bestLabel, bestFrag);
+      if (bestTokScore > 0) {
+        score += bestTokScore + (bestLabel > 0 && bestFrag > 0 ? 0.5 : 0);
+        distinctHits += 1;
+        if (!q.isClassNoun) nonClassHits += 1;
+      }
     }
 
-    if (distinctHits > 0) {
-      for (const tok of allTokens) {
-        if (clsWords.some((w) => w === tok)) {
-          score += 0.8;
+    if (distinctHits > 0 && (nonClassHits > 0 || score > 0)) {
+      for (const q of queryPairs) {
+        if (clsWords.some((w) => w === q.tok || lightStem(w) === q.stem)) {
+          score += 0.5 * q.idf;
         }
       }
-      if (distinctHits >= 2) {
-        score += distinctHits * 2;
+      if (nonClassHits >= 2) {
+        score += nonClassHits * 2.5;
       }
       scored.push({ entry, score });
     }
@@ -282,8 +158,20 @@ export function searchVocabulary(
 }
 
 export interface SchemaSearchResult {
-  classes: { curie: string; iri: string; count: number; topPredicates: string[]; score: number }[];
-  predicates: { curie: string; iri: string; count: number; sampleValues: string[]; score: number }[];
+  classes: {
+    curie: string;
+    iri: string;
+    count: number;
+    topPredicates: string[];
+    score: number;
+  }[];
+  predicates: {
+    curie: string;
+    iri: string;
+    count: number;
+    sampleValues: string[];
+    score: number;
+  }[];
   links: { path: string; count: number; score: number }[];
 }
 
@@ -292,38 +180,56 @@ export function searchSchema(
   query: string,
   limit = 8,
 ): SchemaSearchResult {
-  const tokens = expandQueryTokens(query);
+  const sanitized = sanitizeSchemaContext(schema);
+  const qTokens = splitStructuralTokens(query, { keepStopwords: false });
+  const queryPairs = qTokens.map((t) => ({
+    tok: t,
+    stem: lightStem(t),
+    idf: sanitized.idf.get(t) ?? sanitized.idf.get(lightStem(t)) ?? 1.8,
+  }));
 
   const scoreText = (haystack: string, weight = 1): number => {
-    const norm = tokenizeText(haystack);
-    let score = 0;
-    for (const tok of tokens) {
-      if (norm.includes(tok)) {
-        score += weight;
+    if (queryPairs.length === 0) return 0;
+    const words = splitStructuralTokens(haystack, { keepStopwords: false });
+    if (words.length === 0) return 0;
+    let total = 0;
+    for (const q of queryPairs) {
+      let best = 0;
+      for (const w of words) {
+        const s = scoreTokenAgainstWord(q.tok, q.stem, w, q.idf);
+        if (s > best) best = s;
       }
+      total += best;
     }
-    return score;
+    return total * weight;
   };
 
   const vocabMatches = searchVocabulary(schema, query, 10);
   const classBoost = new Map<string, number>();
   for (const vm of vocabMatches) {
-    classBoost.set(
-      vm.entry.classIri,
-      Math.max(classBoost.get(vm.entry.classIri) ?? 0, vm.score),
-    );
+    const canon =
+      sanitized.aliasToCanonical.get(vm.entry.classCurie) ??
+      sanitized.aliasToCanonical.get(vm.entry.classIri) ??
+      vm.entry.classCurie;
+    classBoost.set(canon, Math.max(classBoost.get(canon) ?? 0, vm.score));
   }
 
-  const scoredClasses = schema.classes
-    .map((c: SchemaClassEntry) => {
+  const scoredClasses = sanitized.classes
+    .map((c) => {
+      const aliasNames = c.aliases.map(humanizeIdentifier).join(" ");
       let s =
-        scoreText(c.curie, 3) +
-        scoreText(c.iri, 2) +
-        (classBoost.get(c.iri) ?? 0) * 1.5;
-      for (const p of c.predicates) s += scoreText(p.curie, 1.2);
-      for (const t of c.sampleTriples) {
-        s += scoreText(`${t.p} ${t.o}`, 1.5);
+        scoreText(`${c.curie} ${aliasNames}`, 1.4) +
+        (classBoost.get(c.curie) ?? 0) * 1.1;
+      for (const p of c.predicates.slice(0, 8)) {
+        s += scoreText(humanizeIdentifier(p.curie), 0.55);
       }
+      for (const t of c.sampleTriples.slice(0, 4)) {
+        s += scoreText(`${humanizeIdentifier(t.p)} ${t.o}`, 0.45);
+      }
+      for (const v of c.attachedVocab.slice(0, 6)) {
+        s += scoreText(v.label, 0.35);
+      }
+      if (c.isOpaque && s > 0) s *= 0.65;
       return {
         curie: c.curie,
         iri: c.iri,
@@ -332,18 +238,18 @@ export function searchSchema(
         score: s,
       };
     })
-    .filter((x) => x.score > 0 || tokens.length === 0)
+    .filter((x) => x.score > 0 || queryPairs.length === 0)
     .sort((a, b) => b.score - a.score || b.count - a.count)
     .slice(0, limit);
 
-  const scoredPreds = schema.predicates
-    .map((p: SchemaPredicateEntry) => {
-      let s = scoreText(p.curie, 5) + scoreText(p.iri, 2);
+  const scoredPreds = sanitized.predicates
+    .map((p) => {
+      let s = scoreText(`${p.curie} ${humanizeIdentifier(p.curie)}`, 1.8);
       let sampleScore = 0;
       for (const v of p.sampleValues) {
-        sampleScore += scoreText(v, 1);
+        sampleScore += scoreText(v, 0.4);
       }
-      s += Math.min(2, sampleScore);
+      s += Math.min(4, sampleScore);
       return {
         curie: p.curie,
         iri: p.iri,
@@ -352,22 +258,20 @@ export function searchSchema(
         score: s,
       };
     })
-    .filter((x) => x.score > 0 || tokens.length === 0)
+    .filter((x) => x.score > 0 || queryPairs.length === 0)
     .sort((a, b) => b.score - a.score || b.count - a.count)
     .slice(0, limit);
 
-  const scoredLinks = (schema.classLinks ?? [])
-    .map((l: SchemaClassLink) => {
-      const sC = shortenIriLocal(l.subjectClass, schema.prefixes);
-      const pC = shortenIriLocal(l.predicate, schema.prefixes);
-      const oC = l.objectClass.startsWith("(")
-        ? l.objectClass
-        : shortenIriLocal(l.objectClass, schema.prefixes);
-      const pathStr = `(${sC}) --${pC}--> (${oC})`;
-      const s = scoreText(`${sC} ${pC} ${oC}`, 2);
+  const scoredLinks = sanitized.canonicalLinks
+    .map((l) => {
+      const pathStr = `(${l.subjectClass}) --${l.predicate}--> (${l.objectClass})`;
+      const s = scoreText(
+        `${humanizeIdentifier(l.subjectClass)} ${humanizeIdentifier(l.predicate)} ${l.isLiteral ? "" : humanizeIdentifier(l.objectClass)}`,
+        0.9,
+      );
       return { path: pathStr, count: l.count, score: s };
     })
-    .filter((x) => x.score > 0 || tokens.length === 0)
+    .filter((x) => x.score > 0 || queryPairs.length === 0)
     .sort((a, b) => b.score - a.score || b.count - a.count)
     .slice(0, limit);
 
@@ -398,7 +302,8 @@ export function findPropertyPaths(
   toQuery: string,
   maxHops = 3,
 ): PropertyPathMatch[] {
-  const links = schema.classLinks ?? [];
+  const sanitized = sanitizeSchemaContext(schema);
+  const links = sanitized.canonicalLinks;
   if (links.length === 0) return [];
 
   const adj = new Map<string, BfsEdge[]>();
@@ -417,7 +322,7 @@ export function findPropertyPaths(
       reverse: false,
       count: l.count,
     });
-    if (!l.objectClass.startsWith("(")) {
+    if (!l.isLiteral) {
       allNodes.add(l.objectClass);
       addEdge(l.objectClass, {
         to: l.subjectClass,
@@ -435,48 +340,53 @@ export function findPropertyPaths(
     const nodes = new Set<string>();
     const predicates = new Set<string>();
 
-    // 1. Exact CURIE or IRI match takes strict priority
-    for (const n of allNodes) {
-      const curie = shortenIriLocal(n, schema.prefixes).toLowerCase();
-      if (curie === trimmed || n.toLowerCase() === trimmed) {
-        nodes.add(n);
+    // 1. Exact CURIE, alias, or IRI match
+    for (const [alias, canon] of sanitized.aliasToCanonical.entries()) {
+      if (alias.toLowerCase() === trimmed && allNodes.has(canon)) {
+        nodes.add(canon);
       }
     }
-    for (const p of schema.predicates) {
-      const curie = shortenIriLocal(p.iri, schema.prefixes).toLowerCase();
-      if (curie === trimmed || p.iri.toLowerCase() === trimmed) {
-        predicates.add(p.iri);
+    for (const n of allNodes) {
+      if (n.toLowerCase() === trimmed) nodes.add(n);
+    }
+    for (const p of sanitized.predicates) {
+      if (p.curie.toLowerCase() === trimmed || p.iri.toLowerCase() === trimmed) {
+        predicates.add(p.curie);
       }
     }
     if (nodes.size > 0 || predicates.size > 0) {
       return { nodes, predicates };
     }
 
-    // 2. Tokenized / synonym match over local names (ignoring bare prefix names)
+    // 2. Structural token match over local names
     const strippedQuery = trimmed.includes(":")
       ? trimmed.split(":").slice(1).join(":")
       : trimmed;
-    const prefixNames = new Set(Object.keys(schema.prefixes).map((k) => k.toLowerCase()));
-    const qTokens = expandQueryTokens(strippedQuery).filter(
-      (t) => !prefixNames.has(t),
+    const prefixNames = new Set(
+      Object.keys(schema.prefixes ?? {}).map((k) => k.toLowerCase()),
     );
-    if (qTokens.length === 0) {
-      return { nodes, predicates };
-    }
-
-    const localPart = (iri: string) => {
-      const curie = shortenIriLocal(iri, schema.prefixes);
-      const afterColon = curie.includes(":") ? curie.split(":").slice(1).join(":") : curie;
-      return tokenizeText(afterColon);
-    };
+    const qTokens = expandQueryTokens(strippedQuery).filter(
+      (t) => !prefixNames.has(t) && !GRAMMATICAL_STOPWORDS.has(t),
+    );
+    if (qTokens.length === 0) return { nodes, predicates };
 
     for (const n of allNodes) {
-      const norm = localPart(n);
-      if (qTokens.some((t) => norm.includes(t))) nodes.add(n);
+      const prof = sanitized.classByCurie.get(n);
+      const text = prof
+        ? prof.aliases.map(humanizeIdentifier).join(" ")
+        : humanizeIdentifier(n);
+      const words = splitStructuralTokens(text, { keepStopwords: true });
+      if (qTokens.some((t) => words.some((w) => w === t || lightStem(w) === t))) {
+        nodes.add(n);
+      }
     }
-    for (const p of schema.predicates) {
-      const norm = localPart(p.iri);
-      if (qTokens.some((t) => norm.includes(t))) predicates.add(p.iri);
+    for (const p of sanitized.predicates) {
+      const words = splitStructuralTokens(humanizeIdentifier(p.curie), {
+        keepStopwords: true,
+      });
+      if (qTokens.some((t) => words.some((w) => w === t || lightStem(w) === t))) {
+        predicates.add(p.curie);
+      }
     }
     return { nodes, predicates };
   };
@@ -492,8 +402,8 @@ export function findPropertyPaths(
     }
   }
   if (fromResolved.nodes.size === 0) {
-    for (const c of schema.classes.slice(0, 3)) {
-      if (allNodes.has(c.iri)) fromResolved.nodes.add(c.iri);
+    for (const c of sanitized.classes.slice(0, 3)) {
+      if (allNodes.has(c.curie)) fromResolved.nodes.add(c.curie);
     }
   }
 
@@ -518,7 +428,7 @@ export function findPropertyPaths(
     visited: new Set([n]),
   }));
 
-  while (queue.length > 0 && results.length < 8) {
+  while (queue.length > 0 && results.length < 10) {
     const cur = queue.shift()!;
     if (cur.steps.length >= maxHops) continue;
 
@@ -544,26 +454,19 @@ export function findPropertyPaths(
           .join(";");
         if (!seenSignatures.has(sig)) {
           seenSignatures.add(sig);
-          const arrowParts: string[] = [
-            `(${shortenIriLocal(nextSteps[0].from, schema.prefixes)})`,
-          ];
+          const arrowParts: string[] = [`(${nextSteps[0].from})`];
           const tripleParts: string[] = [];
-          const startClass = shortenIriLocal(nextSteps[0].from, schema.prefixes);
-          if (!startClass.startsWith("(")) {
-            tripleParts.push(`?n0 a ${startClass} .`);
+          if (!nextSteps[0].from.startsWith("(")) {
+            tripleParts.push(`?n0 a ${nextSteps[0].from} .`);
           }
           nextSteps.forEach((st, idx) => {
-            const pCurie = shortenIriLocal(st.predicate, schema.prefixes);
-            const targetCurie = st.to.startsWith("(")
-              ? st.to
-              : shortenIriLocal(st.to, schema.prefixes);
-            arrowParts.push(`${st.reverse ? "^" : ""}${pCurie}--> (${targetCurie})`);
+            arrowParts.push(`${st.reverse ? "^" : ""}${st.predicate}--> (${st.to})`);
             const vLeft = `?n${idx}`;
             const vRight = idx === nextSteps.length - 1 ? "?target" : `?n${idx + 1}`;
             if (st.reverse) {
-              tripleParts.push(`${vRight} ${pCurie} ${vLeft} .`);
+              tripleParts.push(`${vRight} ${st.predicate} ${vLeft} .`);
             } else {
-              tripleParts.push(`${vLeft} ${pCurie} ${vRight} .`);
+              tripleParts.push(`${vLeft} ${st.predicate} ${vRight} .`);
             }
           });
 
@@ -611,8 +514,8 @@ export function lintSparqlAgainstSchema(
     "",
   );
   const knownCuries = new Set([
-    ...schema.predicates.map((p) => p.curie),
-    ...schema.classes.map((c) => c.curie),
+    ...schema.predicates.map((p) => shortenWithPrefixes(p.curie || p.iri, schema.prefixes)),
+    ...schema.classes.map((c) => shortenWithPrefixes(c.curie || c.iri, schema.prefixes)),
   ]);
 
   const used = Array.from(
@@ -735,7 +638,6 @@ ${branches.join(" UNION\n")}
 }
 
 export function buildRelaxedSparql(sparql: string): string | null {
-  // Strip FILTER(...) lines/clauses so overly strict literal/regex filters relax
   const relaxed = sparql
     .replace(/\bFILTER\s*\([^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)\s*\.?/gi, "")
     .replace(/\n{3,}/g, "\n\n")

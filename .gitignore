@@ -5,3 +5,4 @@ public/*.rete
 .env
 *.log
 .DS_Store
+.cache/

@@ -1,3 +1,4 @@
+import { DEFAULT_EMBED_MODEL } from "./embedClient";
 import {
   getWebGPUClient,
   type GenerationMetrics,
@@ -73,11 +74,11 @@ export const WEBGPU_MODEL_PRESETS: WebGPUModelPreset[] = [
 export const PROVIDER_PRESETS: Record<LLMProvider, ProviderPreset> = {
   vector: {
     id: "vector",
-    label: "Local Vector Engine (23 MB MiniLM)",
-    defaultModel: "Xenova/all-MiniLM-L6-v2",
+    label: "Local Vector Engine (BGE-small)",
+    defaultModel: DEFAULT_EMBED_MODEL,
     defaultBaseUrl: "",
     keyPlaceholder: "",
-    note: "100% local ~23 MB semantic embedding model (CPU WASM — no WebGPU crash, no API key). Vectorizes your question against dynamic graph property paths, rewrites the question, and synthesizes verified SPARQL.",
+    note: "100% local ~33 MB ONNX semantic embedding engine (CPU WASM — no WebGPU crash, no API key). Builds dynamic class cards & multi-hop paths from any .rete schema and synthesizes verified SPARQL.",
   },
   webgpu: {
     id: "webgpu",
