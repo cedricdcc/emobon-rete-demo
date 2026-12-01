@@ -48,7 +48,11 @@ import {
   type LLMProvider,
   type WebGPUQueryMode,
 } from "@/lib/llm";
-import type { EmbedModelState } from "@/lib/embedClient";
+import {
+  EMBED_MODEL_PRESETS,
+  getEmbedModelPreset,
+  type EmbedModelState,
+} from "@/lib/embedClient";
 import type { WebGPUDtype, WebGPUModelState } from "@/lib/webgpuClient";
 import { formatBytes } from "@/lib/utils";
 import type { GraphMetadata, RangeStats } from "@/types/rdf";
@@ -380,101 +384,135 @@ export function TopBar({
 
                 {isVector ? (
                   <>
-                    <div className="rounded-lg border border-border bg-muted/40 p-2.5 text-xs space-y-1">
-                      <div className="font-medium">
-                        How Dynamic Vector Grounding works:
-                      </div>
-                      <ol className="list-decimal pl-4 space-y-0.5 text-[11px] text-muted-foreground">
-                        <li>
-                          Dynamically indexes classes, predicates, vocab & 1–2
-                          hop paths of the loaded <code>.rete</code> graph.
-                        </li>
-                        <li>
-                          Breaks your question into spans and matches them via
-                          cosine similarity to replace words with graph paths.
-                        </li>
-                        <li>
-                          Synthesizes & executes verified SPARQL on{" "}
-                          <code>rete-graph</code> (no heavy 1 GB LLM needed).
-                        </li>
-                      </ol>
-                    </div>
+                    {(() => {
+                      const activeEmbedPreset = getEmbedModelPreset(llmConfig.model);
+                      return (
+                        <>
+                          <div className="space-y-1">
+                            <label className="text-xs font-medium">
+                              Embedding Model
+                            </label>
+                            <Select
+                              value={activeEmbedPreset.id}
+                              onValueChange={(v) =>
+                                onLLMConfigChange({
+                                  ...llmConfig,
+                                  model: v,
+                                })
+                              }
+                            >
+                              <SelectTrigger className="text-xs">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {EMBED_MODEL_PRESETS.map((m) => (
+                                  <SelectItem key={m.id} value={m.id}>
+                                    {m.label} ({m.sizeHint})
+                                    {m.recommended ? " · Recommended" : ""}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
 
-                    {isEmbedLoading && (
-                      <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-2.5">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="truncate font-mono text-muted-foreground">
-                            {embedState.progress?.file ||
-                              embedState.progress?.status ||
-                              "Loading 23 MB MiniLM..."}
-                          </span>
-                          <span className="shrink-0 font-mono font-medium">
-                            {embedPct != null ? `${embedPct}%` : "..."}
-                          </span>
-                        </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
-                          <div
-                            className="h-full rounded-full bg-primary transition-all duration-200"
-                            style={{ width: `${embedPct ?? 20}%` }}
-                          />
-                        </div>
-                      </div>
-                    )}
+                          <div className="rounded-lg border border-border bg-muted/40 p-2.5 text-xs space-y-1">
+                            <div className="font-medium">
+                              How Dynamic Class-First Grounding works:
+                            </div>
+                            <ol className="list-decimal pl-4 space-y-0.5 text-[11px] text-muted-foreground">
+                              <li>
+                                Builds dynamic class cards, aliases &amp; multi-hop paths
+                                from the active <code>.rete</code> schema.
+                              </li>
+                              <li>
+                                Grounds endgoal &amp; intermediary classes, then scopes
+                                predicates &amp; vocabulary via cosine similarity.
+                              </li>
+                              <li>
+                                Synthesizes &amp; executes verified SPARQL on{" "}
+                                <code>rete-graph</code> (100% in-browser, zero key).
+                              </li>
+                            </ol>
+                          </div>
 
-                    {isEmbedReady && (
-                      <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs">
-                        <span className="truncate font-medium">
-                          Ready: {embedState.modelId} ({embedState.dims ?? 384}d
-                          {embedState.indexedDocs > 0
-                            ? ` · ${embedState.indexedDocs} graph vectors`
-                            : ""}
-                          )
-                        </span>
-                      </div>
-                    )}
+                          {isEmbedLoading && (
+                            <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-2.5">
+                              <div className="flex items-center justify-between text-[11px]">
+                                <span className="truncate font-mono text-muted-foreground">
+                                  {embedState.progress?.file ||
+                                    embedState.progress?.status ||
+                                    `Loading ${activeEmbedPreset.label}...`}
+                                </span>
+                                <span className="shrink-0 font-mono font-medium">
+                                  {embedPct != null ? `${embedPct}%` : "..."}
+                                </span>
+                              </div>
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+                                <div
+                                  className="h-full rounded-full bg-primary transition-all duration-200"
+                                  style={{ width: `${embedPct ?? 20}%` }}
+                                />
+                              </div>
+                            </div>
+                          )}
 
-                    {embedState.status === "fallback" && (
-                      <Alert variant="warning">
-                        <AlertTriangle className="h-4 w-4" />
-                        <AlertDescription>
-                          Running instant lexical/subword cosine vectors
-                          {embedState.error ? ` (${embedState.error})` : ""}.
-                        </AlertDescription>
-                      </Alert>
-                    )}
+                          {isEmbedReady && (
+                            <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs">
+                              <span className="truncate font-medium">
+                                Ready: {embedState.modelId} ({embedState.dims ?? 384}d
+                                {embedState.indexedDocs > 0
+                                  ? ` · ${embedState.indexedDocs} graph vectors`
+                                  : ""}
+                                )
+                              </span>
+                            </div>
+                          )}
 
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        size="sm"
-                        className="flex-1"
-                        disabled={isEmbedLoading}
-                        onClick={onLoadEmbed}
-                      >
-                        {isEmbedLoading ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Download className="h-3.5 w-3.5" />
-                        )}
-                        {isEmbedReady
-                          ? "MiniLM Encoder Ready"
-                          : isEmbedLoading
-                            ? "Downloading MiniLM (~23 MB)..."
-                            : "Preload 23 MB MiniLM Encoder"}
-                      </Button>
+                          {embedState.status === "fallback" && (
+                            <Alert variant="warning">
+                              <AlertTriangle className="h-4 w-4" />
+                              <AlertDescription>
+                                Running instant IDF lexical/subword cosine vectors
+                                {embedState.error ? ` (${embedState.error})` : ""}.
+                              </AlertDescription>
+                            </Alert>
+                          )}
 
-                      {isEmbedReady && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={onUnloadEmbed}
-                          title="Unload embedding model from memory"
-                        >
-                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                        </Button>
-                      )}
-                    </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              size="sm"
+                              className="flex-1"
+                              disabled={isEmbedLoading}
+                              onClick={onLoadEmbed}
+                            >
+                              {isEmbedLoading ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Download className="h-3.5 w-3.5" />
+                              )}
+                              {isEmbedReady && embedState.modelId === activeEmbedPreset.id
+                                ? `${activeEmbedPreset.label} Ready`
+                                : isEmbedLoading
+                                  ? `Downloading ${activeEmbedPreset.label} (${activeEmbedPreset.sizeHint})...`
+                                  : `Preload ${activeEmbedPreset.label} (${activeEmbedPreset.sizeHint})`}
+                            </Button>
+
+                            {isEmbedReady && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={onUnloadEmbed}
+                                title="Unload embedding model from memory"
+                              >
+                                <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                              </Button>
+                            )}
+                          </div>
+                        </>
+                      );
+                    })()}
                   </>
                 ) : isWebGPU ? (
                   <>

@@ -1,4 +1,52 @@
-export const DEFAULT_EMBED_MODEL = "Xenova/all-MiniLM-L6-v2";
+export const DEFAULT_EMBED_MODEL = "Xenova/bge-small-en-v1.5";
+
+export interface EmbedModelPreset {
+  id: string;
+  label: string;
+  sizeHint: string;
+  queryPrefix?: string;
+  recommended?: boolean;
+}
+
+export const EMBED_MODEL_PRESETS: EmbedModelPreset[] = [
+  {
+    id: "Xenova/bge-small-en-v1.5",
+    label: "BGE Small EN v1.5",
+    sizeHint: "~33 MB",
+    queryPrefix: "Represent this sentence for searching relevant passages: ",
+    recommended: true,
+  },
+  {
+    id: "Xenova/all-MiniLM-L6-v2",
+    label: "All-MiniLM-L6-v2",
+    sizeHint: "~23 MB",
+  },
+  {
+    id: "Snowflake/snowflake-arctic-embed-xs",
+    label: "Snowflake Arctic Embed XS",
+    sizeHint: "~23 MB",
+    queryPrefix: "Represent this sentence for searching relevant passages: ",
+  },
+  {
+    id: "Xenova/gte-small",
+    label: "GTE Small",
+    sizeHint: "~33 MB",
+  },
+];
+
+export function getEmbedModelPreset(modelId?: string): EmbedModelPreset {
+  const clean = modelId?.trim();
+  return (
+    EMBED_MODEL_PRESETS.find((p) => p.id === clean) ?? {
+      id: clean || DEFAULT_EMBED_MODEL,
+      label: clean || DEFAULT_EMBED_MODEL,
+      sizeHint: "q8 ONNX",
+      queryPrefix: /bge-|arctic-embed/i.test(clean || DEFAULT_EMBED_MODEL)
+        ? "Represent this sentence for searching relevant passages: "
+        : undefined,
+    }
+  );
+}
 
 export type EmbedStatus = "idle" | "loading" | "ready" | "fallback" | "error";
 
@@ -144,11 +192,12 @@ export class EmbedWorkerClient {
       this.vectorCache.clear();
     }
 
+    const preset = getEmbedModelPreset(modelId);
     this.setState({
       status: "loading",
       modelId,
       error: null,
-      progress: { status: "Loading 23 MB MiniLM encoder..." },
+      progress: { status: `Loading ${preset.label} (${preset.sizeHint})...` },
     });
 
     this.loadPromise = this.call<{ modelId: string; dims: number }>("load", {
@@ -183,16 +232,22 @@ export class EmbedWorkerClient {
   async embedTexts(
     texts: string[],
     modelId: string = DEFAULT_EMBED_MODEL,
+    opts?: { isQuery?: boolean },
   ): Promise<Float32Array[] | null> {
     if (texts.length === 0) return [];
     const ok = await this.ensureLoaded(modelId);
     if (!ok) return null;
 
-    const missing: { idx: number; text: string }[] = [];
+    const preset = getEmbedModelPreset(modelId);
+    const isQuery = Boolean(opts?.isQuery);
+    const activePrefix = isQuery && preset.queryPrefix ? preset.queryPrefix : "";
+
+    const missing: { idx: number; text: string; cacheKey: string }[] = [];
     const result: (Float32Array | null)[] = texts.map((text, idx) => {
-      const cached = this.vectorCache.get(text);
+      const cacheKey = `${modelId}|${activePrefix ? "Q:" : "D:"}${text}`;
+      const cached = this.vectorCache.get(cacheKey);
       if (cached) return cached;
-      missing.push({ idx, text });
+      missing.push({ idx, text, cacheKey });
       return null;
     });
 
@@ -201,16 +256,18 @@ export class EmbedWorkerClient {
         const res = await this.call<{ vectors: number[][]; dims: number }>(
           "embed",
           {
-            texts: missing.map((m) => m.text),
+            texts: missing.map((m) =>
+              activePrefix ? `${activePrefix}${m.text}` : m.text,
+            ),
             modelId,
           },
         );
-        if (this.vectorCache.size > 2000) {
+        if (this.vectorCache.size > 3000) {
           this.vectorCache.clear();
         }
         missing.forEach((m, i) => {
           const vec = new Float32Array(res.vectors[i] ?? []);
-          this.vectorCache.set(m.text, vec);
+          this.vectorCache.set(m.cacheKey, vec);
           result[m.idx] = vec;
         });
       } catch (err) {

@@ -431,18 +431,43 @@ function buildGraphRagPrompt(params: {
 
   const fewShots = retrieveFewShotExamples(question, schema, 1);
 
-  const vectorRewriteLines =
-    vectorGrounding && vectorGrounding.rewrittenQuestion !== question
-      ? [
-          `VECTOR-REWRITTEN QUESTION: ${vectorGrounding.rewrittenQuestion}`,
-          ...vectorGrounding.allocations
-            .slice(0, 4)
-            .map(
-              (a) =>
-                `- "${a.originalPhrase}" -> ${a.curieOrUri} (${a.kind}, cos=${a.score.toFixed(2)})`,
-            ),
-        ]
-      : [];
+  const vectorRewriteLines = vectorGrounding
+    ? [
+        ...(vectorGrounding.rewrittenQuestion !== question
+          ? [`VECTOR-REWRITTEN QUESTION: ${vectorGrounding.rewrittenQuestion}`]
+          : []),
+        ...(vectorGrounding.endgoalClasses.length > 0
+          ? [
+              `ENDGOAL CLASSES: ${vectorGrounding.endgoalClasses
+                .slice(0, 3)
+                .map((c) => `${c.doc.curieOrUri} (${c.score.toFixed(2)})`)
+                .join(", ")}`,
+            ]
+          : []),
+        ...(vectorGrounding.intermediaryClasses.length > 0
+          ? [
+              `INTERMEDIARY BRIDGE CLASSES: ${vectorGrounding.intermediaryClasses
+                .slice(0, 4)
+                .map((c) => c.doc.curieOrUri)
+                .join(", ")}`,
+            ]
+          : []),
+        ...(vectorGrounding.plannedPaths.length > 0
+          ? [
+              "PLANNED MULTI-HOP PATHS:",
+              ...vectorGrounding.plannedPaths
+                .slice(0, 2)
+                .map((p) => `- ${p.label}\n  ${p.sparqlTriples.join(" ")}`),
+            ]
+          : []),
+        ...vectorGrounding.allocations
+          .slice(0, 4)
+          .map(
+            (a) =>
+              `- "${a.originalPhrase}" -> ${a.curieOrUri} (${a.kind}, cos=${a.score.toFixed(2)})`,
+          ),
+      ]
+    : [];
 
   const fullContext = [
     `Dataset: ${schema.title} (${schema.tripleCount} triples)`,
@@ -493,6 +518,47 @@ export interface NLQueryOutcome {
   usedFallbackUI: boolean;
   unanswerableReason?: string;
   trace: AgentTraceStep[];
+  vectorGrounding?: VectorGroundingResult;
+  liveBridges?: LiveBridgeEdge[];
+}
+
+export async function groundQuestionForDiscovery(params: {
+  question: string;
+  schema: SchemaContext;
+  reteClient?: ReteWorkerClient | null;
+  config?: LLMConfig;
+}): Promise<{ grounding: VectorGroundingResult; liveBridges: LiveBridgeEdge[] }> {
+  const { question, schema, reteClient, config } = params;
+  const candidateTerms = extractCandidateEntityTerms(question);
+  let preLabelHits: EntityMatch[] = [];
+  let preTextHits: TextSearchHit[] = [];
+  if (reteClient && candidateTerms.length > 0) {
+    try {
+      preLabelHits = await reteClient.prefixSearch(candidateTerms, 4);
+    } catch {
+      preLabelHits = [];
+    }
+    try {
+      preTextHits = await reteClient.textSearch(candidateTerms, 4);
+    } catch {
+      preTextHits = [];
+    }
+  }
+  const embedClient = getEmbedClient();
+  const activeEmbedModel =
+    config?.provider === "vector" && config.model.trim()
+      ? config.model.trim()
+      : undefined;
+  const grounding = await groundAndRewriteQuestion({
+    question,
+    schema,
+    embedFn: (texts, opts) =>
+      embedClient.embedTexts(texts, activeEmbedModel, opts),
+    labelHits: preLabelHits,
+    textHits: preTextHits,
+    onIndexedDocs: (count) => embedClient.setIndexedDocs(count),
+  });
+  return { grounding, liveBridges: [] };
 }
 
 export async function generateA2UIForResults(
@@ -597,23 +663,22 @@ async function discoverLiveBridges(params: {
   const links = schema.classLinks ?? [];
   const shorten = (iri: string) => shortenWithPrefixes(iri, schema.prefixes);
 
-  // Identify candidate intermediate classes reached from top observation/sample paths
+  // Identify grounded classes (intermediaries, anchors, endgoals) that may have undiscovered object links
   const candidateMidClasses = new Set<string>();
-  for (const link of links) {
-    const subj = shorten(link.subjectClass);
-    const pred = shorten(link.predicate);
-    const obj = link.objectClass.startsWith("(") ? link.objectClass : shorten(link.objectClass);
-    if (
-      !obj.startsWith("(") &&
-      /isResultOf|hasFeatureOfInterest|Sampling/i.test(`${pred} ${obj}`)
-    ) {
-      candidateMidClasses.add(obj);
-    } else if (/Observation|Sample/i.test(subj) && !obj.startsWith("(")) {
-      candidateMidClasses.add(obj);
+  const linkSubjectSet = new Set(
+    links.filter((l) => !l.objectClass.startsWith("(")).map((l) => shorten(l.subjectClass)),
+  );
+  for (const c of [
+    ...grounding.intermediaryClasses.slice(0, 2),
+    ...grounding.anchorClasses.slice(0, 2),
+    ...grounding.endgoalClasses.slice(0, 2),
+  ]) {
+    if (!linkSubjectSet.has(c.doc.curieOrUri)) {
+      candidateMidClasses.add(c.doc.curieOrUri);
     }
   }
-  for (const p of grounding.topPaths.slice(0, 3)) {
-    if (p.doc.objectClass && !p.doc.objectClass.startsWith("(")) {
+  for (const p of grounding.topPaths.slice(0, 2)) {
+    if (p.doc.objectClass && !p.doc.objectClass.startsWith("(") && !linkSubjectSet.has(p.doc.objectClass)) {
       candidateMidClasses.add(p.doc.objectClass);
     }
   }
@@ -770,34 +835,71 @@ export async function runNaturalLanguageQuery(params: {
   }
 
   const embedClient = getEmbedClient();
+  const activeEmbedModel =
+    config.provider === "vector" && config.model.trim()
+      ? config.model.trim()
+      : undefined;
   const vectorGrounding = await groundAndRewriteQuestion({
     question,
     schema,
-    embedFn: (texts) => embedClient.embedTexts(texts),
+    embedFn: (texts, opts) =>
+      embedClient.embedTexts(texts, activeEmbedModel, opts),
     labelHits: preLabelHits,
     textHits: preTextHits,
     onIndexedDocs: (count) => embedClient.setIndexedDocs(count),
   });
 
+  const endgoalLine =
+    vectorGrounding.endgoalClasses.length > 0
+      ? `Endgoal classes: ${vectorGrounding.endgoalClasses
+          .slice(0, 3)
+          .map((c) => `${c.doc.curieOrUri} (${c.score.toFixed(2)})`)
+          .join(", ")}`
+      : "";
+  const interLine =
+    vectorGrounding.intermediaryClasses.length > 0
+      ? `Intermediaries: ${vectorGrounding.intermediaryClasses
+          .slice(0, 4)
+          .map((c) => c.doc.curieOrUri)
+          .join(", ")}`
+      : "";
+  const scopedPredLine =
+    vectorGrounding.scopedPredicates.length > 0
+      ? `Scoped predicates: ${vectorGrounding.scopedPredicates
+          .slice(0, 4)
+          .map((p) => p.doc.curieOrUri)
+          .join(", ")}`
+      : "";
+  const plannedPathLines = vectorGrounding.plannedPaths
+    .slice(0, 3)
+    .map((p) => `planned path (${p.score.toFixed(2)}): ${p.label}`);
   const allocationLines = vectorGrounding.allocations.map(
     (a) =>
       `"${a.originalPhrase}" -> [${a.kind}] ${a.matchedLabel} (cos=${a.score.toFixed(2)}, ${a.method})`,
   );
-  const topPathLines = vectorGrounding.topPaths
-    .slice(0, 3)
-    .map((p) => `path (cos=${p.score.toFixed(2)}): ${p.doc.label}`);
 
   patchStep("vector-grounding", {
     status: "done",
     durationMs: vectorGrounding.elapsedMs,
-    summary: `${vectorGrounding.allocations.length} phrase replacement(s) across ${vectorGrounding.indexedDocCount} graph vectors (${vectorGrounding.embeddingBackend})`,
-    detail: [...allocationLines, ...topPathLines].join("\n") || "Using full-question vector similarity",
+    summary: `${vectorGrounding.endgoalClasses[0]?.doc.curieOrUri ?? "schema"} · ${vectorGrounding.plannedPaths.length} planned path(s) · ${vectorGrounding.indexedDocCount} vectors (${vectorGrounding.embeddingBackend})`,
+    detail:
+      [
+        endgoalLine,
+        interLine,
+        scopedPredLine,
+        ...plannedPathLines,
+        ...allocationLines,
+      ]
+        .filter(Boolean)
+        .join("\n") || "Using full-question vector similarity",
     streamText: `ORIGINAL QUESTION:\n${vectorGrounding.originalQuestion}\n\nVECTOR-REWRITTEN QUESTION:\n${vectorGrounding.rewrittenQuestion}`,
   });
 
   // ============================================================================
   // MODE 0: LOCAL VECTOR SEMANTIC ENGINE (23 MB MiniLM + Dynamic Path SPARQL)
   // ============================================================================
+  let discoveredBridges: LiveBridgeEdge[] = [];
+  const runModes = async (): Promise<NLQueryOutcome> => {
   if (effectiveMode === "vector") {
     const tBridge = performance.now();
     const liveBridges = await discoverLiveBridges({
@@ -807,6 +909,7 @@ export async function runNaturalLanguageQuery(params: {
       unionDefault,
       reason,
     });
+    discoveredBridges = liveBridges;
     if (liveBridges.length > 0) {
       upsertStep({
         id: "tool-bridge",
@@ -900,9 +1003,15 @@ export async function runNaturalLanguageQuery(params: {
       ).slice(0, 4);
 
       const firstRowSummary = winningResult.vars
+        .map((v) => {
+          const term = winningResult!.rows[0][v];
+          if (!term || term.kind === "bnode" || term.value.startsWith("_:")) {
+            return "";
+          }
+          return `${v}=${term.value}`;
+        })
+        .filter(Boolean)
         .slice(0, 4)
-        .map((v) => `${v}=${winningResult!.rows[0][v]?.value ?? ""}`)
-        .filter((x) => !x.endsWith("="))
         .join(", ");
 
       const deterministicSummary = `Found ${winningResult.rows.length} row(s) using vector-grounded paths (${vectorGrounding.allocations
@@ -1192,11 +1301,20 @@ export async function runNaturalLanguageQuery(params: {
 
     const vectorSection = [
       `VECTOR-REWRITTEN QUESTION: ${vectorGrounding.rewrittenQuestion}`,
+      ...vectorGrounding.endgoalClasses
+        .slice(0, 3)
+        .map((c) => `- Endgoal class (${c.score.toFixed(2)}): ${c.doc.curieOrUri}`),
+      ...vectorGrounding.intermediaryClasses
+        .slice(0, 3)
+        .map((c) => `- Intermediary bridge: ${c.doc.curieOrUri}`),
+      ...vectorGrounding.plannedPaths
+        .slice(0, 3)
+        .map((p) => `- Planned multi-hop path (${p.score.toFixed(2)}): ${p.sparqlTriples.join(" ")}`),
       ...vectorGrounding.allocations.map(
         (a) => `- "${a.originalPhrase}" -> [${a.kind}] ${a.matchedLabel} (${a.curieOrUri}, cos=${a.score.toFixed(2)})`,
       ),
       ...vectorGrounding.topPaths
-        .slice(0, 4)
+        .slice(0, 3)
         .map((p) => `- Verified path (cos=${p.score.toFixed(2)}): ${p.doc.sparqlPattern ?? p.doc.label}`),
     ].join("\n");
 
@@ -1959,6 +2077,14 @@ export async function runNaturalLanguageQuery(params: {
     a2uiMessages,
     usedFallbackUI: false,
     trace: steps,
+  };
+  };
+
+  const outcome = await runModes();
+  return {
+    ...outcome,
+    vectorGrounding,
+    liveBridges: discoveredBridges,
   };
 }
 

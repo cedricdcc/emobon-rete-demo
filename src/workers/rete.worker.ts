@@ -64,6 +64,7 @@ const KNOWN_PREFIXES: Record<string, string> = {
   dcat: "http://www.w3.org/ns/dcat#",
   dcterms: "http://purl.org/dc/terms/",
   schema: "https://schema.org/",
+  schema_http: "http://schema.org/",
   foaf: "http://xmlns.com/foaf/0.1/",
   skos: "http://www.w3.org/2004/02/skos/core#",
   prov: "http://www.w3.org/ns/prov#",
@@ -73,6 +74,16 @@ const KNOWN_PREFIXES: Record<string, string> = {
   pcdm: "http://pcdm.org/models#",
   edam: "http://edamontology.org/",
   efo: "http://www.ebi.ac.uk/efo/",
+  sosa: "http://www.w3.org/ns/sosa/",
+  qudt: "http://qudt.org/schema/qudt/",
+  emobon: "https://data.emobon.embrc.eu/ns/core#",
+  emobon_sampling: "https://data.emobon.embrc.eu/ns/sampling#",
+  emobon_product: "https://data.emobon.embrc.eu/ns/product#",
+  emobon_legacy: "http://www.embrc.eu/emobon/EmoBonOntology#",
+  csvw: "http://www.w3.org/ns/csvw#",
+  dwc: "http://rs.tdwg.org/dwc/terms/",
+  mr: "http://marineregions.org/ns/ontology#",
+  mr_placetypes: "http://marineregions.org/ns/placetypes#",
 };
 
 function serializeTerm(term: Term): SerializedTerm {
@@ -84,7 +95,7 @@ function serializeTerm(term: Term): SerializedTerm {
   };
 }
 
-function extractClassLinks(g: Graph, limit = 200): SchemaClassLink[] {
+function extractClassLinks(g: Graph, limit = 400): SchemaClassLink[] {
   try {
     const schemaInfo = g.schema();
     const sorted = [...(schemaInfo.relations ?? [])].sort((a, b) => b[3] - a[3]);
@@ -144,12 +155,34 @@ function formatShortTerm(
   return term.value;
 }
 
+const META_VOCAB_CLASSES = new Set([
+  "http://www.w3.org/2002/07/owl#ObjectProperty",
+  "http://www.w3.org/2002/07/owl#DatatypeProperty",
+  "http://www.w3.org/2002/07/owl#AnnotationProperty",
+  "http://www.w3.org/2002/07/owl#Class",
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+  "http://www.w3.org/2000/01/rdf-schema#Class",
+]);
+
+function cleanVocabLabel(rawLabel: string | undefined, uri: string, prefixes: Record<string, string>): string {
+  const trimmed = rawLabel?.trim() ?? "";
+  if (trimmed && !/^(file|https?):\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  const curie = toCurie(uri, prefixes);
+  if (curie !== uri && curie.includes(":")) {
+    return curie.split(":").slice(1).join(":").replace(/[_-]+/g, " ");
+  }
+  const parts = uri.split(/[/#&?]+/).filter((seg) => seg && !seg.startsWith("index.php"));
+  return (parts[parts.length - 1] ?? uri).replace(/[_-]+/g, " ");
+}
+
 function extractVocabulary(
   g: Graph,
   classes: SchemaClassEntry[],
   prefixes: Record<string, string>,
   hasNamedGraphs: boolean,
-  cap = 160,
+  cap = 220,
 ): VocabularyEntry[] {
   const opts = { unionDefault: hasNamedGraphs };
   const entries: VocabularyEntry[] = [];
@@ -157,7 +190,8 @@ function extractVocabulary(
 
   for (const cls of classes) {
     if (entries.length >= cap) break;
-    if (cls.count < 1 || cls.count > 50) continue;
+    if (META_VOCAB_CLASSES.has(cls.iri)) continue;
+    if (cls.count < 1 || cls.count > 80) continue;
     try {
       const rows = g.query(
         `SELECT ?s ?lbl WHERE {
@@ -174,15 +208,13 @@ function extractVocabulary(
       ) as Row[];
       for (const r of rows) {
         const uri = r.s?.value;
-        if (!uri) continue;
+        if (!uri || uri.startsWith("file://") || uri.startsWith("_:")) continue;
         const key = `${cls.iri}|${uri}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        const rawLabel = r.lbl?.value?.trim();
-        const fallbackLabel = toCurie(uri, prefixes);
         entries.push({
           uri,
-          label: rawLabel || fallbackLabel,
+          label: cleanVocabLabel(r.lbl?.value, uri, prefixes),
           classIri: cls.iri,
           classCurie: cls.curie,
         });
@@ -213,12 +245,12 @@ function executeIntrospection(title?: string): SchemaContext {
       : info.quads;
 
   const classRows = g.query(
-    "SELECT ?type (COUNT(?s) AS ?n) WHERE { ?s a ?type } GROUP BY ?type ORDER BY DESC(?n) LIMIT 20",
+    "SELECT ?type (COUNT(?s) AS ?n) WHERE { ?s a ?type } GROUP BY ?type ORDER BY DESC(?n) LIMIT 60",
     opts,
   ) as Row[];
 
   const predRows = g.query(
-    "SELECT ?p (COUNT(*) AS ?n) WHERE { ?s ?p ?o } GROUP BY ?p ORDER BY DESC(?n) LIMIT 30",
+    "SELECT ?p (COUNT(*) AS ?n) WHERE { ?s ?p ?o } GROUP BY ?p ORDER BY DESC(?n) LIMIT 80",
     opts,
   ) as Row[];
 
@@ -246,12 +278,13 @@ function executeIntrospection(title?: string): SchemaContext {
     if (!clsIri) continue;
     const clsCount = Number(r.n?.value ?? 0);
     const clsPredRows = g.query(
-      `SELECT ?p (COUNT(*) AS ?n) WHERE { ?s a <${clsIri}> ; ?p ?o } GROUP BY ?p ORDER BY DESC(?n) LIMIT 6`,
+      `SELECT ?p (COUNT(*) AS ?n) WHERE { ?s a <${clsIri}> ; ?p ?o } GROUP BY ?p ORDER BY DESC(?n) LIMIT 14`,
       opts,
     ) as Row[];
 
     const predicates = clsPredRows
       .filter((pr) => pr.p && pr.p.value !== `${KNOWN_PREFIXES.rdf}type`)
+      .slice(0, 12)
       .map((pr) => ({
         iri: pr.p.value,
         curie: toCurie(pr.p.value, prefixes),
@@ -299,6 +332,44 @@ function executeIntrospection(title?: string): SchemaContext {
       ? card.title
       : title || currentSourceName;
 
+  const baseLinks = extractClassLinks(g, 400);
+  const seenLinkKeys = new Set(
+    baseLinks.map((l) => `${l.subjectClass}|${l.predicate}|${l.objectClass}`),
+  );
+  const linkedSubjects = new Set(baseLinks.map((l) => l.subjectClass));
+  let probeBudget = 15;
+  for (const cls of classes) {
+    if (probeBudget <= 0 || baseLinks.length >= 400) break;
+    if (cls.count > 1000 && linkedSubjects.has(cls.iri)) continue;
+    probeBudget -= 1;
+    try {
+      const bridgeRows = g.query(
+        `SELECT ?p ?oType (COUNT(*) AS ?n) WHERE {
+          ?s a <${cls.iri}> ; ?p ?o .
+          FILTER(?p != <${KNOWN_PREFIXES.rdf}type> && isIRI(?o))
+          ?o a ?oType .
+        } GROUP BY ?p ?oType ORDER BY DESC(?n) LIMIT 12`,
+        opts,
+      ) as Row[];
+      for (const br of bridgeRows) {
+        const p = br.p?.value;
+        const oType = br.oType?.value;
+        if (!p || !oType) continue;
+        const key = `${cls.iri}|${p}|${oType}`;
+        if (seenLinkKeys.has(key)) continue;
+        seenLinkKeys.add(key);
+        baseLinks.push({
+          subjectClass: cls.iri,
+          predicate: p,
+          objectClass: oType,
+          count: Number(br.n?.value ?? 1),
+        });
+      }
+    } catch {
+      // ignore low-count bridge probe error
+    }
+  }
+
   return {
     title: cardTitle,
     generatedAt: new Date().toISOString(),
@@ -307,7 +378,7 @@ function executeIntrospection(title?: string): SchemaContext {
     prefixes,
     classes,
     predicates,
-    classLinks: extractClassLinks(g),
+    classLinks: baseLinks,
     vocabulary: extractVocabulary(g, classes, prefixes, hasNamedGraphs),
     card: card ?? undefined,
   };

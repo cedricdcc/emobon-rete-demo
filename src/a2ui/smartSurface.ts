@@ -33,11 +33,22 @@ export function buildSmartA2UISurface(params: {
   const { question, sparql, result, prefixes, summaryText, followUps } = params;
   const rowCount = result.rows.length;
 
+  const isBlankTerm = (term: SerializedTerm | null | undefined): boolean =>
+    Boolean(term && (term.kind === "bnode" || term.value.startsWith("_:")));
+
+  const nonBlankVars = result.vars.filter((v) =>
+    result.rows.some((r) => {
+      const t = r[v];
+      return t && !isBlankTerm(t) && t.value.trim().length > 0;
+    }),
+  );
+  const displayVars = nonBlankVars.length > 0 ? nonBlankVars : result.vars;
+
   const plainRows = result.rows.map((row) => {
     const out: Record<string, string | number> = {};
-    for (const v of result.vars) {
+    for (const v of displayVars) {
       const term = row[v];
-      if (!term) {
+      if (!term || isBlankTerm(term)) {
         out[v] = "";
       } else if (isNumericTerm(term)) {
         const num = Number(term.value);
@@ -182,8 +193,8 @@ export function buildSmartA2UISurface(params: {
   }
 
   // Case 2: Single KPI scalar (ASK or 1x1 aggregate)
-  if (result.resultType === "ask" || (rowCount === 1 && result.vars.length === 1)) {
-    const v = result.vars[0];
+  if (result.resultType === "ask" || (rowCount === 1 && displayVars.length === 1)) {
+    const v = displayVars[0];
     const val =
       result.resultType === "ask"
         ? String(Boolean(result.booleanResult))
@@ -215,24 +226,24 @@ export function buildSmartA2UISurface(params: {
   }
 
   // Inspect column shape
-  const numericCols = result.vars.filter((v) =>
+  const numericCols = displayVars.filter((v) =>
     result.rows.some((r) => isNumericTerm(r[v])),
   );
-  const iriCols = result.vars.filter((v) =>
+  const iriCols = displayVars.filter((v) =>
     result.rows.some((r) => r[v]?.kind === "iri"),
   );
   const labelCol =
-    result.vars.find((v) =>
+    displayVars.find((v) =>
       /(title|label|name|fmt|format|type|var)/i.test(v),
     ) ??
-    result.vars.find((v) => !numericCols.includes(v) && !iriCols.includes(v)) ??
+    displayVars.find((v) => !numericCols.includes(v) && !iriCols.includes(v)) ??
     iriCols[0] ??
-    result.vars[0];
+    displayVars[0];
 
   // Case 3: Aggregation / Breakdown -> MetricCards + BarChart + DataTable
   if (
     numericCols.length === 1 &&
-    result.vars.length <= 3 &&
+    displayVars.length <= 3 &&
     rowCount >= 2 &&
     rowCount <= 25
   ) {
@@ -315,7 +326,7 @@ export function buildSmartA2UISurface(params: {
         component: {
           DataTable: {
             title: { literalString: "Bindings" },
-            columns: result.vars,
+            columns: displayVars,
             rows: { path: "/rows" },
             maxRows: 30,
           },
@@ -340,20 +351,20 @@ export function buildSmartA2UISurface(params: {
   }
 
   // Case 4: Entity rows (has IRI column + descriptive fields) -> EntityCard Grid + Table Tabs
-  if (iriCols.length >= 1 && result.vars.length >= 2) {
+  if (iriCols.length >= 1 && displayVars.length >= 2) {
     const primaryUrlCol =
-      result.vars.find((v) => /(download|url|repo|crate|homepage|s)/i.test(v) && iriCols.includes(v)) ??
+      displayVars.find((v) => /(download|url|repo|crate|homepage|s)/i.test(v) && iriCols.includes(v)) ??
       iriCols[0];
-    const descCol = result.vars.find((v) => /(desc|description|comment)/i.test(v));
-    const dateCol = result.vars.find((v) => /(date|time|published|modified)/i.test(v));
-    const badgeCols = result.vars.filter(
+    const descCol = displayVars.find((v) => /(desc|description|comment|info)/i.test(v));
+    const dateCol = displayVars.find((v) => /(date|time|published|modified)/i.test(v));
+    const badgeCols = displayVars.filter(
       (v) =>
         v !== labelCol &&
         v !== primaryUrlCol &&
         v !== descCol &&
-        /(format|fmt|type|version|date|bbox)/i.test(v),
+        /(format|fmt|type|version|date|bbox|country)/i.test(v),
     );
-    const metaCols = result.vars.filter(
+    const metaCols = displayVars.filter(
       (v) =>
         v !== labelCol &&
         v !== descCol &&
@@ -383,15 +394,17 @@ export function buildSmartA2UISurface(params: {
         }
 
         const metadata = metaCols
-          .map((c) => ({
-            label: { literalString: c },
-            value: {
-              literalString: row[c]?.value
-                ? shortenIri(row[c]!.value, prefixes)
-                : "—",
-            },
-          }))
-          .filter((m) => m.value.literalString !== "—")
+          .map((c) => {
+            const term = row[c];
+            if (!term || isBlankTerm(term)) return null;
+            return {
+              label: { literalString: c },
+              value: {
+                literalString: shortenIri(term.value, prefixes),
+              },
+            };
+          })
+          .filter((m): m is NonNullable<typeof m> => m !== null)
           .slice(0, 4);
 
         return {
@@ -436,8 +449,8 @@ export function buildSmartA2UISurface(params: {
         component: {
           MetricCard: {
             label: { literalString: "Columns" },
-            value: { literalNumber: result.vars.length },
-            hint: { literalString: result.vars.map((v) => `?${v}`).join(", ") },
+            value: { literalNumber: displayVars.length },
+            hint: { literalString: displayVars.map((v) => `?${v}`).join(", ") },
           },
         },
       },
@@ -478,7 +491,7 @@ export function buildSmartA2UISurface(params: {
         component: {
           DataTable: {
             title: { literalString: "All Returned Bindings" },
-            columns: result.vars,
+            columns: displayVars,
             rows: { path: "/rows" },
             maxRows: 40,
           },
@@ -531,8 +544,8 @@ export function buildSmartA2UISurface(params: {
       component: {
         MetricCard: {
           label: { literalString: "Projected Columns" },
-          value: { literalNumber: result.vars.length },
-          hint: { literalString: result.vars.map((v) => `?${v}`).join(", ") },
+          value: { literalNumber: displayVars.length },
+          hint: { literalString: displayVars.map((v) => `?${v}`).join(", ") },
         },
       },
     },
@@ -541,7 +554,7 @@ export function buildSmartA2UISurface(params: {
       component: {
         DataTable: {
           title: { literalString: "Bindings" },
-          columns: result.vars,
+          columns: displayVars,
           rows: { path: "/rows" },
           maxRows: 40,
         },

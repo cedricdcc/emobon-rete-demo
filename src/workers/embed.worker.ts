@@ -14,7 +14,7 @@ if (onnxBackend?.wasm) {
   onnxBackend.wasm.proxy = false;
 }
 
-const DEFAULT_EMBED_MODEL = "Xenova/all-MiniLM-L6-v2";
+const DEFAULT_EMBED_MODEL = "Xenova/bge-small-en-v1.5";
 
 type WorkerRequest =
   | { id: number; type: "load"; payload?: { modelId?: string } }

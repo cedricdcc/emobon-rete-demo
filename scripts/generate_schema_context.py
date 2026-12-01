@@ -20,6 +20,7 @@ KNOWN_PREFIXES: dict[str, str] = {
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "https://schema.org/",
+    "schema_http": "http://schema.org/",
     "foaf": "http://xmlns.com/foaf/0.1/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "prov": "http://www.w3.org/ns/prov#",
@@ -38,6 +39,7 @@ KNOWN_PREFIXES: dict[str, str] = {
     "emobon": "https://data.emobon.embrc.eu/ns/core#",
     "emobon_sampling": "https://data.emobon.embrc.eu/ns/sampling#",
     "emobon_product": "https://data.emobon.embrc.eu/ns/product#",
+    "emobon_legacy": "http://www.embrc.eu/emobon/EmoBonOntology#",
     "csvw": "http://www.w3.org/ns/csvw#",
     "dwc": "http://rs.tdwg.org/dwc/terms/",
     "org": "http://www.w3.org/ns/org#",
@@ -186,15 +188,15 @@ def main() -> None:
         runner,
         rete_arg,
         "SELECT ?type (COUNT(?s) AS ?n) WHERE { ?s a ?type } "
-        "GROUP BY ?type ORDER BY DESC(?n) LIMIT 60",
+        "GROUP BY ?type ORDER BY DESC(?n) LIMIT 120",
     )
-    class_rows = all_class_rows[:35]
+    class_rows = all_class_rows
 
     pred_rows = run_sparql(
         runner,
         rete_arg,
         "SELECT ?p (COUNT(*) AS ?n) WHERE { ?s ?p ?o } "
-        "GROUP BY ?p ORDER BY DESC(?n) LIMIT 60",
+        "GROUP BY ?p ORDER BY DESC(?n) LIMIT 100",
     )
 
     used_iris: set[str] = set()
@@ -224,7 +226,7 @@ def main() -> None:
             runner,
             rete_arg,
             f"SELECT ?p (COUNT(*) AS ?n) WHERE {{ ?s a <{cls_iri}> ; ?p ?o }} "
-            f"GROUP BY ?p ORDER BY DESC(?n) LIMIT 8",
+            f"GROUP BY ?p ORDER BY DESC(?n) LIMIT 14",
         )
         cls_preds = [
             {
@@ -269,7 +271,7 @@ def main() -> None:
                 "iri": cls_iri,
                 "curie": to_curie(cls_iri, active_prefixes),
                 "count": cls_count,
-                "predicates": cls_preds[:6],
+                "predicates": cls_preds[:12],
                 "sampleTriples": samples,
             }
         )
@@ -306,26 +308,85 @@ def main() -> None:
         return val[1:-1] if val.startswith("<") and val.endswith(">") else val
 
     class_links_raw = card_raw.get("class_links") or []
-    class_links_out = []
-    for item in class_links_raw[:200]:
+    class_links_out: list[dict[str, Any]] = []
+    seen_links: set[tuple[str, str, str]] = set()
+
+    def add_class_link(subj_cls: str, pred_iri: str, obj_cls: str, count: int) -> None:
+        key = (subj_cls, pred_iri, obj_cls)
+        if key in seen_links:
+            return
+        seen_links.add(key)
+        class_links_out.append(
+            {
+                "subjectClass": subj_cls,
+                "predicate": pred_iri,
+                "objectClass": obj_cls,
+                "count": count,
+            }
+        )
+
+    for item in class_links_raw[:250]:
         if isinstance(item, dict) and "s_class" in item and "predicate" in item:
-            class_links_out.append(
-                {
-                    "subjectClass": unwrap_iri(str(item["s_class"])),
-                    "predicate": unwrap_iri(str(item["predicate"])),
-                    "objectClass": unwrap_iri(str(item.get("o_class", "(untyped)"))),
-                    "count": int(item.get("count", 0)),
-                }
+            add_class_link(
+                unwrap_iri(str(item["s_class"])),
+                unwrap_iri(str(item["predicate"])),
+                unwrap_iri(str(item.get("o_class", "(untyped)"))),
+                int(item.get("count", 0)),
             )
         elif isinstance(item, list) and len(item) >= 4:
-            class_links_out.append(
-                {
-                    "subjectClass": unwrap_iri(str(item[0])),
-                    "predicate": unwrap_iri(str(item[1])),
-                    "objectClass": unwrap_iri(str(item[2])),
-                    "count": int(item[3]),
-                }
+            add_class_link(
+                unwrap_iri(str(item[0])),
+                unwrap_iri(str(item[1])),
+                unwrap_iri(str(item[2])),
+                int(item[3]),
             )
+
+    # Supplement low-count hub classLinks that get truncated from card_raw
+    linked_classes = {l["subjectClass"] for l in class_links_out}
+    for cls_entry in classes_out:
+        if len(class_links_out) >= 400:
+            break
+        cls_iri = cls_entry["iri"]
+        if cls_entry["count"] > 1000 and cls_iri in linked_classes:
+            continue
+        try:
+            bridge_rows = run_sparql(
+                runner,
+                rete_arg,
+                f"SELECT ?p ?oType (COUNT(*) AS ?n) WHERE {{ "
+                f"?s a <{cls_iri}> ; ?p ?o . "
+                f"FILTER(?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> && isIRI(?o)) "
+                f"?o a ?oType . "
+                f"}} GROUP BY ?p ?oType ORDER BY DESC(?n) LIMIT 15",
+            )
+            for br in bridge_rows:
+                add_class_link(
+                    cls_iri,
+                    br["p"]["value"],
+                    br["oType"]["value"],
+                    int(br["n"]["value"]),
+                )
+        except Exception:
+            pass
+
+    meta_vocab_classes = {
+        "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "http://www.w3.org/2002/07/owl#DatatypeProperty",
+        "http://www.w3.org/2002/07/owl#AnnotationProperty",
+        "http://www.w3.org/2002/07/owl#Class",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2000/01/rdf-schema#Class",
+    }
+
+    def clean_vocab_label(raw_lbl: str, uri: str) -> str:
+        lbl = raw_lbl.strip()
+        if lbl and not re.match(r"^(file|https?)://", lbl, re.I):
+            return lbl
+        curie = to_curie(uri, active_prefixes)
+        if curie != uri and ":" in curie:
+            return curie.split(":", 1)[1].replace("_", " ").replace("-", " ")
+        tail = [seg for seg in re.split(r"[/#&?]+", uri) if seg and not seg.startswith("index.php")]
+        return (tail[-1] if tail else uri).replace("_", " ").replace("-", " ")
 
     vocabulary_out: list[dict[str, str]] = []
     seen_vocab: set[str] = set()
@@ -345,15 +406,17 @@ def main() -> None:
     )
     for pr in obs_prop_rows:
         uri = pr["p"]["value"]
+        if uri.startswith("file://") or uri.startswith("_:"):
+            continue
         key = f"sosa:observedProperty|{uri}"
         if any(v["uri"] == uri for v in vocabulary_out) or key in seen_vocab:
             continue
         seen_vocab.add(key)
-        lbl = pr.get("lbl", {}).get("value", "").strip()
+        lbl = clean_vocab_label(pr.get("lbl", {}).get("value", ""), uri)
         vocabulary_out.append(
             {
                 "uri": uri,
-                "label": lbl or to_curie(uri, active_prefixes),
+                "label": lbl,
                 "classIri": "http://www.w3.org/ns/sosa/ObservableProperty",
                 "classCurie": "sosa:ObservableProperty",
             }
@@ -372,24 +435,28 @@ def main() -> None:
     )
     for vr in pv_rows:
         uri = vr["s"]["value"]
+        if uri.startswith("file://") or uri.startswith("_:"):
+            continue
         key = f"https://schema.org/PropertyValue|{uri}"
         if any(v["uri"] == uri for v in vocabulary_out) or key in seen_vocab:
             continue
         seen_vocab.add(key)
-        lbl = vr.get("lbl", {}).get("value", "").strip()
+        lbl = clean_vocab_label(vr.get("lbl", {}).get("value", ""), uri)
         vocabulary_out.append(
             {
                 "uri": uri,
-                "label": lbl or to_curie(uri, active_prefixes),
+                "label": lbl,
                 "classIri": "https://schema.org/PropertyValue",
                 "classCurie": "schema:PropertyValue",
             }
         )
 
     for row in all_class_rows:
-        if len(vocabulary_out) >= 220:
+        if len(vocabulary_out) >= 260:
             break
         cls_iri = row["type"]["value"]
+        if cls_iri in meta_vocab_classes:
+            continue
         cls_count = int(row["n"]["value"])
         if cls_count < 1 or cls_count > 80:
             continue
@@ -410,20 +477,22 @@ def main() -> None:
         )
         for vr in v_rows:
             uri = vr["s"]["value"]
+            if uri.startswith("file://") or uri.startswith("_:"):
+                continue
             key = f"{cls_iri}|{uri}"
             if key in seen_vocab:
                 continue
             seen_vocab.add(key)
-            lbl = vr.get("lbl", {}).get("value", "").strip()
+            lbl = clean_vocab_label(vr.get("lbl", {}).get("value", ""), uri)
             vocabulary_out.append(
                 {
                     "uri": uri,
-                    "label": lbl or to_curie(uri, active_prefixes),
+                    "label": lbl,
                     "classIri": cls_iri,
                     "classCurie": cls_curie,
                 }
             )
-            if len(vocabulary_out) >= 220:
+            if len(vocabulary_out) >= 260:
                 break
 
     payload = {

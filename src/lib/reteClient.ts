@@ -12,13 +12,14 @@ interface PendingRequest {
   reject: (err: Error) => void;
 }
 
-type ReteTaggedError = Error & { isWasmTrap?: boolean };
+type ReteTaggedError = Error & { isWasmTrap?: boolean; isCancelled?: boolean };
 
 export class ReteWorkerClient {
   private worker!: Worker;
   private nextId = 1;
   private pending = new Map<number, PendingRequest>();
   private lastOpenUrl: { url: string; sourceName: string } | null = null;
+  private lastOpenBytes: { bytes: Uint8Array; sourceName: string } | null = null;
   private recoverPromise: Promise<void> | null = null;
 
   constructor() {
@@ -77,7 +78,10 @@ export class ReteWorkerClient {
     };
   }
 
-  private async recoverWorker(): Promise<void> {
+  private async recoverWorker(
+    cancelReason = "Rete worker reset after WASM trap.",
+    isCancelled = false,
+  ): Promise<void> {
     if (this.recoverPromise) {
       return this.recoverPromise;
     }
@@ -88,7 +92,9 @@ export class ReteWorkerClient {
         // ignore termination error
       }
       for (const [, entry] of this.pending) {
-        entry.reject(new Error("Rete worker reset after WASM trap."));
+        const err: ReteTaggedError = new Error(cancelReason);
+        err.isCancelled = isCancelled;
+        entry.reject(err);
       }
       this.pending.clear();
       this.spawnWorker();
@@ -100,11 +106,22 @@ export class ReteWorkerClient {
           url: busted.href,
           sourceName: this.lastOpenUrl.sourceName,
         });
+      } else if (this.lastOpenBytes) {
+        const copy = this.lastOpenBytes.bytes.slice().buffer;
+        await this.call<GraphMetadata>(
+          "openBytes",
+          { buffer: copy, sourceName: this.lastOpenBytes.sourceName },
+          [copy],
+        );
       }
     })().finally(() => {
       this.recoverPromise = null;
     });
     return this.recoverPromise;
+  }
+
+  public cancelAndReset(reasonMsg = "SPARQL query cancelled."): Promise<void> {
+    return this.recoverWorker(reasonMsg, true);
   }
 
   private call<T>(
@@ -128,6 +145,7 @@ export class ReteWorkerClient {
 
   async openUrl(url: string, sourceName = "emobon.rete"): Promise<GraphMetadata> {
     this.lastOpenUrl = { url, sourceName };
+    this.lastOpenBytes = null;
     try {
       return await this.call<GraphMetadata>("openUrl", { url, sourceName });
     } catch (err) {
@@ -150,6 +168,10 @@ export class ReteWorkerClient {
 
   openBytes(buffer: ArrayBuffer, sourceName: string): Promise<GraphMetadata> {
     this.lastOpenUrl = null;
+    this.lastOpenBytes =
+      buffer.byteLength <= 256 * 1024 * 1024
+        ? { bytes: new Uint8Array(buffer.slice(0)), sourceName }
+        : null;
     return this.call<GraphMetadata>(
       "openBytes",
       { buffer, sourceName },

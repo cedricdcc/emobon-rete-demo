@@ -1,18 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
+  Compass,
   Cpu,
   Loader2,
   Send,
   Sparkles,
   TerminalSquare,
 } from "lucide-react";
-import { A2UISurface } from "@/a2ui/A2UISurface";
 import { buildSmartA2UISurface } from "@/a2ui/smartSurface";
 import type { A2UIAction, A2UIMessage } from "@/a2ui/types";
 import { AgentTracePanel } from "@/components/AgentTracePanel";
 import { DatasetCardSheet } from "@/components/DatasetCardSheet";
-import { DiscoveryStrip } from "@/components/DiscoveryStrip";
+import {
+  DiscoveryNotebook,
+  type DiscoveryStageId,
+} from "@/components/discovery/DiscoveryNotebook";
+import { InteractiveDataView } from "@/components/discovery/InteractiveDataView";
 import { DropOverlay } from "@/components/DropOverlay";
 import { TopBar } from "@/components/TopBar";
 import { Workbench } from "@/components/Workbench";
@@ -22,10 +26,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { EMOBON_STARTERS, type StarterQuery } from "@/data/starters";
 import {
   generateA2UIForResults,
+  groundQuestionForDiscovery,
   runNaturalLanguageQuery,
   type AgentTraceStep,
 } from "@/lib/assistant";
@@ -34,12 +40,23 @@ import {
   PROVIDER_PRESETS,
   type LLMConfig,
 } from "@/lib/llm";
-import { getEmbedClient, type EmbedModelState } from "@/lib/embedClient";
-import { ReteWorkerClient } from "@/lib/reteClient";
 import {
-  buildEntityConnectionSparql,
-  buildMultiEntityConnectionSparql,
-} from "@/lib/schemaTools";
+  getEmbedClient,
+  getEmbedModelPreset,
+  type EmbedModelState,
+} from "@/lib/embedClient";
+import {
+  buildQueryGraphFromGrounding,
+  buildQueryGraphFromStarter,
+  createEmptyQueryGraph,
+  type CompiledColumnMeta,
+  type QueryGraphState,
+  type SuggestedClassItem,
+  type SuggestedEntityItem,
+} from "@/lib/queryGraph";
+import { ReteWorkerClient } from "@/lib/reteClient";
+import { buildMultiEntityConnectionSparql } from "@/lib/schemaTools";
+import type { LiveBridgeEdge, PlannedGraphPath } from "@/lib/vectorGrounding";
 import { formatBytes } from "@/lib/utils";
 import { getWebGPUClient, type WebGPUModelState } from "@/lib/webgpuClient";
 import type {
@@ -89,6 +106,46 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  // 4-Stage Progressive SPARQL Discovery state
+  const [pauseAtStep1, setPauseAtStep1] = useState(false);
+  const [queryGraph, setQueryGraph] = useState<QueryGraphState>(
+    createEmptyQueryGraph,
+  );
+  const [openStageIds, setOpenStageIds] = useState<DiscoveryStageId[]>([]);
+  const [suggestedClasses, setSuggestedClasses] = useState<SuggestedClassItem[]>(
+    [],
+  );
+  const [suggestedEntities, setSuggestedEntities] = useState<
+    SuggestedEntityItem[]
+  >([]);
+  const [bridgedVia, setBridgedVia] = useState<string[]>([]);
+  const [alternativePaths, setAlternativePaths] = useState<PlannedGraphPath[]>(
+    [],
+  );
+  const [complexityReason, setComplexityReason] = useState<string | null>(null);
+  const [liveBridges, setLiveBridges] = useState<LiveBridgeEdge[]>([]);
+  const [compiledColumns, setCompiledColumns] = useState<CompiledColumnMeta[]>(
+    [],
+  );
+  const [liveTriggerNonce, setLiveTriggerNonce] = useState(0);
+  const [customSparqlActive, setCustomSparqlActive] = useState(false);
+
+  const schemaRef = useRef<SchemaContext | null>(null);
+  useEffect(() => {
+    schemaRef.current = schema;
+  }, [schema]);
+
+  const handleGraphChange = useCallback(
+    (next: QueryGraphState, shouldRunLive = false) => {
+      setQueryGraph(next);
+      setCustomSparqlActive(false);
+      if (shouldRunLive) {
+        setLiveTriggerNonce((n) => n + 1);
+      }
+    },
+    [],
+  );
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
@@ -110,15 +167,35 @@ export function App() {
     async (
       starter: StarterQuery,
       clientOverride?: ReteWorkerClient,
-      opts?: { unionDefault?: boolean; reason?: boolean },
+      opts?: { unionDefault?: boolean; reason?: boolean; schemaOverride?: SchemaContext | null },
     ) => {
       const client = clientOverride ?? clientRef.current;
       if (!client) return;
       setError(null);
       setNotice(null);
+      setCustomSparqlActive(false);
       setActiveStarterId(starter.id);
       setQuestion(starter.question);
       setSparql(starter.sparql);
+      const activeSchema = opts?.schemaOverride ?? schemaRef.current;
+      if (activeSchema) {
+        const starterGraph = buildQueryGraphFromStarter(starter.id, activeSchema);
+        if (starterGraph) {
+          setQueryGraph(starterGraph);
+          setSuggestedClasses(
+            starterGraph.nodes.map((n) => ({
+              classCurie: n.classCurie,
+              score: 1,
+              role: "endgoal",
+            })),
+          );
+          setSuggestedEntities([]);
+          setBridgedVia([]);
+          setAlternativePaths([]);
+          setComplexityReason(null);
+          setOpenStageIds([]);
+        }
+      }
       setBusyPhase("Executing SPARQL against .rete via HTTP Range...");
       try {
         const res = await client.query(starter.sparql, {
@@ -175,14 +252,21 @@ export function App() {
       ]);
       setMetadata(meta);
       setLiveStats(meta.stats);
+      let loadedSchema: SchemaContext | null = null;
       if (schemaRes) {
-        setSchema({
+        const mergedLinksMap = new Map<string, (typeof meta.classLinks)[number]>();
+        for (const l of schemaRes.classLinks ?? []) {
+          mergedLinksMap.set(`${l.subjectClass}|${l.predicate}|${l.objectClass}`, l);
+        }
+        for (const l of meta.classLinks ?? []) {
+          const key = `${l.subjectClass}|${l.predicate}|${l.objectClass}`;
+          if (!mergedLinksMap.has(key)) mergedLinksMap.set(key, l);
+        }
+        loadedSchema = {
           ...schemaRes,
-          classLinks:
-            meta.classLinks.length >= (schemaRes.classLinks?.length ?? 0)
-              ? meta.classLinks
-              : schemaRes.classLinks,
-        });
+          classLinks: Array.from(mergedLinksMap.values()),
+        };
+        setSchema(loadedSchema);
       }
       if (meta.info.namedGraphs > 0) {
         setUnionDefault(true);
@@ -190,6 +274,7 @@ export function App() {
       await runStarter(EMOBON_STARTERS[0], client, {
         unionDefault: meta.info.namedGraphs > 0,
         reason: false,
+        schemaOverride: loadedSchema,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -294,6 +379,17 @@ export function App() {
             summary: `${meta.info.quads.toLocaleString()} triples · ${smart.layoutLabel}`,
           },
         ]);
+        setQueryGraph(createEmptyQueryGraph());
+        setSuggestedClasses([]);
+        setSuggestedEntities([]);
+        setBridgedVia([]);
+        setAlternativePaths([]);
+        setComplexityReason(
+          `Browsing ${introspected.classes.length} introspected classes from "${file.name}" — pick classes below to explore.`,
+        );
+        setOpenStageIds(["discover"]);
+        setCustomSparqlActive(false);
+
         setNotice(
           `Loaded "${file.name}" into browser memory (${meta.info.quads.toLocaleString()} triples) and auto-generated schema grounding.`,
         );
@@ -319,6 +415,7 @@ export function App() {
       if (!client || !queryText.trim()) return;
       setError(null);
       setNotice(null);
+      setCustomSparqlActive(true);
       setActiveStarterId(null);
       setSparql(queryText);
       if (displayQuestion) setQuestion(displayQuestion);
@@ -388,6 +485,92 @@ export function App() {
     [unionDefault, reason, llmConfig, webgpuState.status, schema],
   );
 
+  const handleBrowseClasses = useCallback(() => {
+    setError(null);
+    setNotice(null);
+    setCustomSparqlActive(false);
+    setSuggestedClasses([]);
+    setSuggestedEntities([]);
+    setBridgedVia([]);
+    setAlternativePaths([]);
+    setComplexityReason(
+      "Browse any class in the schema, select one or more to auto-bridge relations, and gather live rows.",
+    );
+    setOpenStageIds(["discover"]);
+  }, []);
+
+  const handleLiveCompiledSparql = useCallback(
+    (nextSparql: string, cols: CompiledColumnMeta[]) => {
+      setCompiledColumns(cols);
+      if (!customSparqlActive) {
+        setSparql(nextSparql);
+      }
+    },
+    [customSparqlActive],
+  );
+
+  const handleLiveExecutionResult = useCallback(
+    (payload: {
+      sparql: string;
+      columns: CompiledColumnMeta[];
+      result: QueryExecutionResult;
+    }) => {
+      setCustomSparqlActive(false);
+      setSparql(payload.sparql);
+      setCompiledColumns(payload.columns);
+      setResult(payload.result);
+      setLiveStats(payload.result.stats);
+      setLastDelta(payload.result.deltaStats);
+      const smart = buildSmartA2UISurface({
+        question: question || "Visual Graph Discovery",
+        sparql: payload.sparql,
+        result: payload.result,
+        prefixes: schema?.prefixes,
+      });
+      setA2UIMessages(smart.messages);
+    },
+    [question, schema?.prefixes],
+  );
+
+  const handleToggleHeaderSort = useCallback(
+    (varName: string) => {
+      const existing = queryGraph.sorts.find((s) => s.varName === varName);
+      const nextSorts = existing
+        ? [
+            {
+              varName,
+              direction:
+                existing.direction === "ASC" ? ("DESC" as const) : ("ASC" as const),
+            },
+          ]
+        : [{ varName, direction: "DESC" as const }];
+      handleGraphChange({ ...queryGraph, sorts: nextSorts }, true);
+    },
+    [queryGraph, handleGraphChange],
+  );
+
+  const handleToggleRowPinned = useCallback(
+    (rowKey: string) => {
+      const has = queryGraph.pinnedRowKeys.includes(rowKey);
+      const pinnedRowKeys = has
+        ? queryGraph.pinnedRowKeys.filter((k) => k !== rowKey)
+        : [...queryGraph.pinnedRowKeys, rowKey];
+      setQueryGraph((prev) => ({ ...prev, pinnedRowKeys }));
+    },
+    [queryGraph.pinnedRowKeys],
+  );
+
+  const handleToggleRowExcluded = useCallback(
+    (rowKey: string) => {
+      const has = queryGraph.excludedRowKeys.includes(rowKey);
+      const excludedRowKeys = has
+        ? queryGraph.excludedRowKeys.filter((k) => k !== rowKey)
+        : [...queryGraph.excludedRowKeys, rowKey];
+      setQueryGraph((prev) => ({ ...prev, excludedRowKeys }));
+    },
+    [queryGraph.excludedRowKeys],
+  );
+
   const handleAskQuestion = useCallback(
     async (promptText?: string) => {
       const q = (promptText ?? question).trim();
@@ -408,11 +591,35 @@ export function App() {
 
       setError(null);
       setNotice(null);
+      setCustomSparqlActive(false);
       setActiveStarterId(null);
       setQuestion(q);
       setIsRunningAgent(true);
 
       try {
+        if (pauseAtStep1) {
+          setBusyPhase("Discovering matching classes & concepts...");
+          const { grounding, liveBridges: discovered } =
+            await groundQuestionForDiscovery({
+              question: q,
+              schema,
+              reteClient: client,
+              config: llmConfig,
+            });
+          const boot = buildQueryGraphFromGrounding(grounding, schema, discovered);
+          setQueryGraph(boot.graph);
+          setSuggestedClasses(boot.suggestedClasses);
+          setSuggestedEntities(boot.suggestedEntities);
+          setBridgedVia(boot.bridgedVia);
+          setAlternativePaths(boot.alternativePaths);
+          setComplexityReason(
+            "Paused at Step 1: review matched classes below, adjust or bridge multiple classes, then click through Stages 2–4.",
+          );
+          setLiveBridges(discovered);
+          setOpenStageIds(["discover"]);
+          return;
+        }
+
         const outcome = await runNaturalLanguageQuery({
           question: q,
           schema,
@@ -448,6 +655,31 @@ export function App() {
         setA2UIMessages(outcome.a2uiMessages);
         setTrace(outcome.trace);
 
+        if (outcome.vectorGrounding) {
+          const bridges = outcome.liveBridges ?? [];
+          const boot = buildQueryGraphFromGrounding(
+            outcome.vectorGrounding,
+            schema,
+            bridges,
+          );
+          setQueryGraph(boot.graph);
+          setSuggestedClasses(boot.suggestedClasses);
+          setSuggestedEntities(boot.suggestedEntities);
+          setBridgedVia(boot.bridgedVia);
+          setAlternativePaths(boot.alternativePaths);
+          setComplexityReason(boot.complexityReason);
+          setLiveBridges(bridges);
+
+          if (
+            boot.complexity === "complex" ||
+            outcome.result.rows.length === 0
+          ) {
+            setOpenStageIds(["discover"]);
+          } else {
+            setOpenStageIds([]);
+          }
+        }
+
         if (outcome.retried) {
           setNotice("SPARQL was automatically repaired once and re-executed.");
         } else if (outcome.usedFallbackUI) {
@@ -460,7 +692,7 @@ export function App() {
         setBusyPhase(null);
       }
     },
-    [question, canUseAI, llmConfig, schema, unionDefault, reason],
+    [question, canUseAI, llmConfig, schema, unionDefault, reason, pauseAtStep1],
   );
 
   const handleA2UIAction = useCallback(
@@ -516,6 +748,7 @@ export function App() {
     isEmbedLoading ||
     isRunningAgent;
 
+  const activeEmbedPreset = getEmbedModelPreset(llmConfig.model);
   const loadingText = isEmbedLoading
     ? (() => {
         const pct =
@@ -525,7 +758,7 @@ export function App() {
         const file = embedState.progress?.file
           ? ` (${embedState.progress.file})`
           : "";
-        return `Downloading 23 MB MiniLM vector encoder ${pct}${file}...`;
+        return `Downloading ${activeEmbedPreset.label} (${activeEmbedPreset.sizeHint}) ${pct}${file}...`;
       })()
     : isModelLoading
       ? (() => {
@@ -575,7 +808,7 @@ export function App() {
           llmConfig={llmConfig}
           onLLMConfigChange={setLlmConfig}
           embedState={embedState}
-          onLoadEmbed={() => void getEmbedClient().ensureLoaded()}
+          onLoadEmbed={() => void getEmbedClient().ensureLoaded(llmConfig.model)}
           onUnloadEmbed={() => void getEmbedClient().unload()}
           webgpuState={webgpuState}
           onLoadWebGPU={() => void handleLoadWebGPU()}
@@ -590,7 +823,7 @@ export function App() {
             <CardContent className="p-4 sm:p-5 space-y-3.5">
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-2 sm:flex-row"
+                className="flex flex-col gap-2 sm:flex-row sm:items-center"
               >
                 <div className="relative flex-1">
                   <Sparkles className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
@@ -602,18 +835,41 @@ export function App() {
                     disabled={isLoadingGraph}
                   />
                 </div>
-                <Button
-                  type="submit"
-                  className="h-10 px-5"
-                  disabled={isBusy || !question.trim()}
-                >
-                  {busyPhase || isModelLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Send className="h-4 w-4" />
-                  )}
-                  <span>{askButtonLabel}</span>
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="submit"
+                    className="h-10 px-5"
+                    disabled={isBusy || !question.trim()}
+                  >
+                    {busyPhase || isModelLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )}
+                    <span>{askButtonLabel}</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-10 px-3.5 gap-1.5"
+                    disabled={isLoadingGraph || !schema}
+                    onClick={handleBrowseClasses}
+                    title="Browse graph classes directly without typing a question"
+                  >
+                    <Compass className="h-4 w-4 text-primary" />
+                    <span>Browse Classes</span>
+                  </Button>
+                  <label
+                    className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-muted/35 px-3 text-xs font-medium cursor-pointer select-none"
+                    title="When enabled, every question pauses at Step 1 (Class Discovery) before running SPARQL"
+                  >
+                    <Switch
+                      checked={pauseAtStep1}
+                      onCheckedChange={setPauseAtStep1}
+                    />
+                    <span className="whitespace-nowrap">Pause at Step 1</span>
+                  </label>
+                </div>
               </form>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -650,10 +906,10 @@ export function App() {
                   <Badge variant="accent" className="ml-auto text-[11px]">
                     <Sparkles className="h-3 w-3" />
                     {embedState.status === "ready"
-                      ? `Vector Engine · 23 MB MiniLM (${embedState.indexedDocs} vectors)`
+                      ? `Vector Engine · ${getEmbedModelPreset(embedState.modelId).label} (${embedState.indexedDocs} vectors)`
                       : embedState.status === "fallback"
-                        ? "Vector Engine · Lexical Cosine (offline)"
-                        : "Vector Engine · 23 MB MiniLM · Zero Key"}
+                        ? "Vector Engine · IDF Lexical Cosine (offline)"
+                        : `Vector Engine · ${activeEmbedPreset.label} · Zero Key`}
                   </Badge>
                 )}
                 {isWebGPU && webgpuState.status === "ready" && (
@@ -679,29 +935,39 @@ export function App() {
                   <span className="truncate">{loadingText}</span>
                 </div>
               )}
-
-              <DiscoveryStrip
-                question={question}
-                schema={schema}
-                disabled={isBusy}
-                onExploreEntity={(entry) => {
-                  const prefixes = schema?.prefixes ?? {};
-                  const query = buildEntityConnectionSparql(entry.uri, prefixes);
-                  void executeManualSparql(
-                    query,
-                    `Resources connected to "${entry.label}" (${entry.classCurie})`,
-                  );
-                }}
-                onExplorePredicate={(curie, iri) => {
-                  const query = `SELECT DISTINCT ?subject ?value WHERE {\n  ?subject <${iri}> ?value .\n} LIMIT 25`;
-                  void executeManualSparql(
-                    query,
-                    `Sample triples using ${curie}`,
-                  );
-                }}
-              />
             </CardContent>
           </Card>
+
+          <DiscoveryNotebook
+            schema={schema}
+            reteClient={clientRef.current}
+            unionDefault={unionDefault}
+            reason={reason}
+            graph={queryGraph}
+            onGraphChange={handleGraphChange}
+            openStageIds={openStageIds}
+            onOpenStageIdsChange={setOpenStageIds}
+            suggestedClasses={suggestedClasses}
+            suggestedEntities={suggestedEntities}
+            bridgedVia={bridgedVia}
+            alternativePaths={alternativePaths}
+            onBridgingMetaChange={(via, alts) => {
+              setBridgedVia(via);
+              setAlternativePaths(alts);
+            }}
+            complexityReason={complexityReason}
+            liveBridges={liveBridges}
+            result={result}
+            onLiveExecutionResult={handleLiveExecutionResult}
+            onLiveCompiledSparql={handleLiveCompiledSparql}
+            onExecutionError={setError}
+            liveTriggerNonce={liveTriggerNonce}
+            customSparqlActive={customSparqlActive}
+            onExitCustomSparql={() => {
+              setCustomSparqlActive(false);
+              setLiveTriggerNonce((n) => n + 1);
+            }}
+          />
 
           {error && (
             <Alert variant="destructive">
@@ -729,10 +995,42 @@ export function App() {
               <Skeleton className="h-64 w-full md:col-span-3" />
             </div>
           ) : (
-            <A2UISurface
-              messages={a2uiMessages}
+            <InteractiveDataView
+              question={question}
+              sparql={sparql}
+              result={result}
+              a2uiMessages={a2uiMessages}
               prefixes={schema?.prefixes}
-              onAction={handleA2UIAction}
+              columnsMeta={compiledColumns}
+              sorts={queryGraph.sorts}
+              pinnedRowKeys={queryGraph.pinnedRowKeys}
+              excludedRowKeys={queryGraph.excludedRowKeys}
+              onToggleHeaderSort={handleToggleHeaderSort}
+              onToggleRowPinned={handleToggleRowPinned}
+              onToggleRowExcluded={handleToggleRowExcluded}
+              onA2UIAction={handleA2UIAction}
+              canEnhanceA2UI={
+                isWebGPU
+                  ? webgpuState.status === "ready"
+                  : !isVector && canUseAI
+              }
+              onEnhanceA2UI={() => {
+                if (!result) return;
+                setBusyPhase("Generating A2UI cards...");
+                void generateA2UIForResults(
+                  llmConfig,
+                  question || "Visual Graph Discovery",
+                  sparql,
+                  result,
+                  schema?.prefixes,
+                )
+                  .then(({ messages }) => setA2UIMessages(messages))
+                  .catch((err) =>
+                    setError(err instanceof Error ? err.message : String(err)),
+                  )
+                  .finally(() => setBusyPhase(null));
+              }}
+              isBusy={isBusy}
             />
           )}
 
